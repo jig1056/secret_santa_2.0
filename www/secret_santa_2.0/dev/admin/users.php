@@ -319,7 +319,7 @@ require_once __DIR__ . '/../includes/header.php';
 // ============================================================
 if ($editing):
 ?>
-<div class="card form-card" id="userForm">
+<div class="card card-accent-red form-card" id="userForm">
     <div class="card-title">✏️ Edit User</div>
     <form method="POST" action="">
         <input type="hidden" name="action"  value="update">
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // ============================================================
 if ($addMode && !$editing):
 ?>
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-title">➕ Add New User</div>
     <form method="POST" action="">
         <input type="hidden" name="action" value="add">
