@@ -66,7 +66,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="stat-main"><span class="stat-icon">👥</span><span class="stat-value"><?= $totalUsers ?></span></div>
         <div class="stat-label">Participants</div>
     </div>
-    <div class="stat-card <?= $matchesDone ? 'stat-card-green' : 'stat-card-gold' ?>">
+    <div class="stat-card <?= $matchesDone ? 'stat-card-red' : 'stat-card-gold' ?>">
         <div class="stat-main"><span class="stat-icon"><?= $matchesDone ? '✅' : '⏳' ?></span><span class="stat-value"><?= $matchesDone ? $totalMatches : '—' ?></span></div>
         <div class="stat-label"><?= $matchesDone ? 'Matches Made' : 'Matches Pending' ?></div>
     </div>
@@ -152,7 +152,6 @@ require_once __DIR__ . '/../includes/header.php';
     text-align: center;
     border-top: 4px solid var(--red);
 }
-.stat-card-green { border-top-color: var(--green); }
 .stat-card-gold  { border-top-color: var(--gold); }
 .stat-main  { display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
 .stat-icon  { font-size: 1.2rem; }
