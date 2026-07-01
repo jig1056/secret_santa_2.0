@@ -657,56 +657,56 @@ document.addEventListener('DOMContentLoaded', function () {
 .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
 @media (max-width:480px) { .form-row { grid-template-columns:1fr; } }
 
-.required { color:#c0392b; }
-.optional  { color:#999; font-weight:400; font-size:0.85rem; }
-.muted     { color:#aaa; }
+.required { color:var(--red); }
+.optional  { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.muted     { color:var(--muted); }
 .nowrap    { white-space:nowrap; }
 
 .form-actions  { margin-top:0.5rem; }
-.user-id-note  { font-size:0.85rem; color:#666; background:#f4f6f8; padding:0.5rem 0.75rem; border-radius:6px; margin-bottom:1rem; }
-.user-id-small { font-size:0.75rem; color:#999; margin-top:0.15rem; }
-.field-hint    { font-size:0.82rem; color:#888; margin-top:0.3rem; }
+.user-id-note  { font-size:0.85rem; color:var(--text-mid); background:var(--inner); padding:0.5rem 0.75rem; border-radius:var(--radius-sm); margin-bottom:1rem; }
+.user-id-small { font-size:0.75rem; color:var(--muted); margin-top:0.15rem; }
+.field-hint    { font-size:0.82rem; color:var(--muted); margin-top:0.3rem; }
 
 /* Role / Giftee dynamic grid */
 .role-grid { display:flex; flex-direction:column; gap:0.4rem; margin-top:0.3rem; margin-bottom:0.5rem; }
 .role-grid-row {
     display:flex; align-items:center; gap:0.5rem;
-    background:#fff; border:1px solid #e0e0e0; border-radius:8px;
-    padding:0.35rem 0.5rem; border-left:4px solid #ccc;
+    background:var(--card); border:1px solid var(--border); border-radius:8px;
+    padding:0.35rem 0.5rem; border-left:4px solid var(--border);
     transition:border-color 0.15s;
 }
 .role-grid-row select {
     flex:0 0 190px; border:none; background:transparent; font-size:0.9rem;
-    font-family:inherit; cursor:pointer; outline:none; color:#212529; padding:0.15rem 0;
+    font-family:inherit; cursor:pointer; outline:none; color:var(--text); padding:0.15rem 0;
 }
 .role-desc {
-    flex:1; font-size:0.8rem; color:#888; font-style:italic;
-    padding:0 0.5rem; line-height:1.35; border-left:1px solid #e0e0e0; margin-left:0.25rem;
+    flex:1; font-size:0.8rem; color:var(--muted); font-style:italic;
+    padding:0 0.5rem; line-height:1.35; border-left:1px solid var(--border); margin-left:0.25rem;
 }
 .role-grid-row .remove-role-btn {
-    background:none; border:none; color:#aaa; font-size:1rem; font-weight:700;
+    background:none; border:none; color:var(--muted); font-size:1rem; font-weight:700;
     cursor:pointer; padding:0 0.25rem; line-height:1; border-radius:4px;
     transition:color 0.15s, background 0.15s;
 }
-.role-grid-row .remove-role-btn:hover { color:#c0392b; background:#fdecea; }
+.role-grid-row .remove-role-btn:hover { color:var(--red); background:var(--inner); }
 .btn-add-role {
-    background:#f4f6f8; color:#444; border:1px dashed #bbb;
+    background:var(--inner); color:var(--text-mid); border:1px dashed var(--border);
     font-size:0.85rem; padding:0.3rem 0.8rem; border-radius:8px;
     cursor:pointer; transition:background 0.15s, border-color 0.15s;
 }
-.btn-add-role:hover { background:#e8f0fb; border-color:#5b9bd5; color:#1a5276; }
+.btn-add-role:hover { background:var(--purch-bg); border-color:var(--gold); color:var(--text); }
 .btn-add-role:disabled { opacity:0.45; cursor:not-allowed; }
 
 /* Role row accent colors */
-.role-grid-row[data-role="admin"]           { border-left-color:#922b21; }
-.role-grid-row[data-role="secret_santa"]    { border-left-color:#1a5276; }
+.role-grid-row[data-role="admin"]           { border-left-color:var(--red); }
+.role-grid-row[data-role="secret_santa"]    { border-left-color:var(--gold-b); }
 .role-grid-row[data-role="wishlist_only"]   { border-left-color:#6c3483; }
-.role-grid-row[data-role="wishlist_gifter"] { border-left-color:#1e8449; }
+.role-grid-row[data-role="wishlist_gifter"] { border-left-color:var(--green); }
 
 /* Wishlist access panel */
 .wishlist-access-panel {
-    background:#f4f6f8;
-    border-left:3px solid #c0392b;
+    background:var(--inner);
+    border-left:3px solid var(--gold);
     border-radius:0 6px 6px 0;
     padding:0.9rem 1rem;
     margin-bottom:1rem;
@@ -714,41 +714,42 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* Badges */
 .badge { display:inline-block; font-size:0.72rem; font-weight:700; padding:0.18rem 0.5rem; border-radius:20px; white-space:nowrap; }
-.badge-active   { background:#d4edda; color:#155724; }
+.badge-active   { background:var(--purch-bg); color:var(--green); }
 .badge-inactive { background:#f8d7da; color:#721c24; }
 
 .role-badge-list { display:flex; flex-wrap:wrap; gap:0.3rem; }
-.badge-role-admin           { background:#922b21; color:#fff; }
-.badge-role-secret_santa    { background:#1a5276; color:#fff; }
+.badge-role-admin           { background:var(--red); color:#fff; }
+.badge-role-secret_santa    { background:var(--gold-b); color:#fff; }
 .badge-role-wishlist_only   { background:#6c3483; color:#fff; }
-.badge-role-wishlist_gifter { background:#1e8449; color:#fff; }
+.badge-role-wishlist_gifter { background:var(--green); color:#fff; }
 
 .row-inactive td { opacity:0.55; }
-.name-link { font-weight:700; color:#c0392b; text-decoration:none; }
+.name-link { font-weight:700; color:var(--red); text-decoration:none; font-family:'Playfair Display', serif; }
 .name-link:hover { text-decoration:underline; }
 
-.btn-warning { background:#e67e22; color:#fff; }
+.btn-warning { background:var(--gold-b); color:#fff; }
+.btn-warning:hover { background:var(--gold); }
 .btn-info    { background:#2980b9; color:#fff; }
 
 /* Filtering */
 .filter-bar { display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }
-.filter-bar input  { flex:1; min-width:200px; padding:0.4rem 0.75rem; border:1px solid #ccc; border-radius:8px; font-size:0.9rem; }
-.filter-bar select { padding:0.4rem 0.6rem; border:1px solid #ccc; border-radius:8px; font-size:0.9rem; }
-.filter-count { font-size:0.85rem; color:#888; white-space:nowrap; }
+.filter-bar input  { flex:1; min-width:200px; padding:0.4rem 0.75rem; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; }
+.filter-bar select { padding:0.4rem 0.6rem; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; }
+.filter-count { font-size:0.85rem; color:var(--muted); white-space:nowrap; }
 
 th.sortable { cursor:pointer; user-select:none; white-space:nowrap; }
-th.sortable:hover { background:#e8e8e8; }
-.sort-icon { font-size:0.75rem; color:#999; }
-th.sort-asc .sort-icon, th.sort-desc .sort-icon { color:#c0392b; }
+th.sortable:hover { background:var(--purch-bg); }
+.sort-icon { font-size:0.75rem; color:var(--muted); }
+th.sort-asc .sort-icon, th.sort-desc .sort-icon { color:var(--red); }
 
 /* Back link */
-.back-link { display:inline-block; font-size:0.9rem; color:#c0392b; text-decoration:none; font-weight:600; margin-bottom:0.6rem; }
+.back-link { display:inline-block; font-size:0.9rem; color:var(--red); text-decoration:none; font-weight:600; margin-bottom:0.6rem; }
 .back-link:hover { text-decoration:underline; }
 
 /* Report table */
 .report-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
-.report-table th { background:#f4f6f8; text-align:left; padding:0.5rem 0.75rem; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em; color:#666; border-bottom:2px solid #e0e0e0; white-space:nowrap; }
-.report-table td { padding:0.5rem 0.75rem; border-bottom:1px solid #f0f0f0; vertical-align:middle; }
+.report-table th { background:var(--inner); text-align:left; padding:0.5rem 0.75rem; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-mid); border-bottom:2px solid var(--border); white-space:nowrap; }
+.report-table td { padding:0.5rem 0.75rem; border-bottom:1px solid var(--divider); vertical-align:middle; }
 .report-table tr:last-child td { border-bottom:none; }
 .report-table tr.row-inactive td { opacity:0.55; }
 </style>
