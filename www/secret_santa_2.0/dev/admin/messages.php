@@ -750,59 +750,59 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
 .page-header .page-title { margin-bottom:0; }
 .card-header-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.5rem; }
 
-.required { color:#c0392b; }
-.optional { color:#999; font-weight:400; font-size:0.85rem; }
-.muted    { color:#aaa; }
+.required { color:var(--red); }
+.optional { color:var(--muted); font-weight:400; font-size:0.85rem; }
+.muted    { color:var(--muted); }
 .nowrap   { white-space:nowrap; }
 
 .form-actions { display:flex; gap:0.75rem; margin-top:0.5rem; flex-wrap:wrap; align-items:center; }
-.field-hint   { font-size:0.8rem; color:#999; margin-top:0.3rem; }
-.field-hint code { background:#f4f6f8; padding:0.1rem 0.35rem; border-radius:4px; font-size:0.82rem; color:#c0392b; }
+.field-hint   { font-size:0.8rem; color:var(--muted); margin-top:0.3rem; }
+.field-hint code { background:var(--inner); padding:0.1rem 0.35rem; border-radius:4px; font-size:0.82rem; color:var(--red); }
 
 /* Role dynamic grid */
 .role-grid { display:flex; flex-direction:column; gap:0.4rem; margin-top:0.3rem; margin-bottom:0.5rem; }
 .role-grid-row {
     display:flex; align-items:center; gap:0.5rem;
-    background:#fff; border:1px solid #e0e0e0; border-radius:8px;
-    padding:0.35rem 0.5rem; border-left:4px solid #ccc;
+    background:var(--card); border:1px solid var(--border); border-radius:8px;
+    padding:0.35rem 0.5rem; border-left:4px solid var(--border);
     transition:border-color 0.15s;
 }
 .role-grid-row select {
     flex:0 0 190px; border:none; background:transparent; font-size:0.9rem;
-    font-family:inherit; cursor:pointer; outline:none; color:#212529; padding:0.15rem 0;
+    font-family:inherit; cursor:pointer; outline:none; color:var(--text); padding:0.15rem 0;
 }
 .role-desc {
-    flex:1; font-size:0.8rem; color:#888; font-style:italic;
-    padding:0 0.5rem; line-height:1.35; border-left:1px solid #e0e0e0; margin-left:0.25rem;
+    flex:1; font-size:0.8rem; color:var(--muted); font-style:italic;
+    padding:0 0.5rem; line-height:1.35; border-left:1px solid var(--border); margin-left:0.25rem;
 }
 .role-grid-row .remove-role-btn {
-    background:none; border:none; color:#aaa; font-size:1rem; font-weight:700;
+    background:none; border:none; color:var(--muted); font-size:1rem; font-weight:700;
     cursor:pointer; padding:0 0.25rem; line-height:1; border-radius:4px;
     transition:color 0.15s, background 0.15s;
 }
-.role-grid-row .remove-role-btn:hover { color:#c0392b; background:#fdecea; }
+.role-grid-row .remove-role-btn:hover { color:var(--red); background:var(--inner); }
 .btn-add-role {
-    background:#f4f6f8; color:#444; border:1px dashed #bbb;
+    background:var(--inner); color:var(--text-mid); border:1px dashed var(--border);
     font-size:0.85rem; padding:0.3rem 0.8rem; border-radius:8px;
     cursor:pointer; transition:background 0.15s, border-color 0.15s;
 }
-.btn-add-role:hover  { background:#e8f0fb; border-color:#5b9bd5; color:#1a5276; }
+.btn-add-role:hover  { background:var(--purch-bg); border-color:var(--gold); color:var(--text); }
 .btn-add-role:disabled { opacity:0.45; cursor:not-allowed; }
 
 /* Role row accent colors */
-.role-grid-row[data-role="all_roles"]       { border-left-color:#888; }
-.role-grid-row[data-role="admin"]           { border-left-color:#922b21; }
-.role-grid-row[data-role="secret_santa"]    { border-left-color:#1a5276; }
+.role-grid-row[data-role="all_roles"]       { border-left-color:var(--muted); }
+.role-grid-row[data-role="admin"]           { border-left-color:var(--red); }
+.role-grid-row[data-role="secret_santa"]    { border-left-color:var(--gold-b); }
 .role-grid-row[data-role="wishlist_only"]   { border-left-color:#6c3483; }
-.role-grid-row[data-role="wishlist_gifter"] { border-left-color:#1e8449; }
+.role-grid-row[data-role="wishlist_gifter"] { border-left-color:var(--green); }
 
 /* Send panel */
-.send-card { border-left:4px solid #1e8449; position:relative; }
+.send-card { border-left:4px solid var(--green); position:relative; }
 
 /* Sending overlay */
 #sendingOverlay {
     position:absolute; inset:0;
-    background:rgba(255,255,255,0.93);
+    background:rgba(253,252,251,0.93);
     border-radius:inherit;
     display:flex; flex-direction:column;
     align-items:center; justify-content:center;
@@ -811,22 +811,22 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
 }
 .sending-spinner {
     width:44px; height:44px;
-    border:4px solid #e0e0e0;
-    border-top-color:#1e8449;
+    border:4px solid var(--border);
+    border-top-color:var(--green);
     border-radius:50%;
     animation:spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform:rotate(360deg); } }
 .sending-title {
-    font-size:1.1rem; font-weight:700; color:#1e8449;
+    font-size:1.1rem; font-weight:700; color:var(--green);
 }
 .sending-sub {
-    font-size:0.88rem; color:#666; text-align:center; max-width:320px;
+    font-size:0.88rem; color:var(--muted); text-align:center; max-width:320px;
 }
 
 .allowed-roles-notice {
-    background:#f0faf4;
-    border:1px solid #b2dfdb;
+    background:var(--purch-bg);
+    border:1px solid var(--border);
     border-radius:6px 6px 0 0;
     padding:0.6rem 0.9rem;
     font-size:0.88rem;
@@ -836,20 +836,20 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
     flex-wrap:wrap;
     gap:0.4rem;
 }
-.notice-hint { color:#666; font-style:italic; }
+.notice-hint { color:var(--muted); font-style:italic; }
 
 .eligible-users-toggle {
     background:none; border:none; cursor:pointer;
-    color:#1a5276; font-size:0.82rem; font-weight:600;
+    color:var(--red); font-size:0.82rem; font-weight:600;
     padding:0.1rem 0.4rem; border-radius:4px;
     transition:background 0.15s;
     margin-left:auto;
 }
-.eligible-users-toggle:hover { background:#d4e6f1; }
+.eligible-users-toggle:hover { background:var(--inner); }
 
 #eligibleUsersList {
-    background:#e8f5e9;
-    border:1px solid #b2dfdb;
+    background:var(--purch-bg);
+    border:1px solid var(--border);
     border-top:none;
     border-radius:0 0 6px 6px;
     padding:0.6rem 0.9rem;
@@ -859,9 +859,9 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
     display:flex; flex-wrap:wrap; gap:0.35rem;
 }
 .eligible-user-chip {
-    background:#fff; border:1px solid #a9cfc3;
+    background:var(--card); border:1px solid var(--border);
     border-radius:20px; padding:0.2rem 0.65rem;
-    font-size:0.82rem; color:#1a5276;
+    font-size:0.82rem; color:var(--text-mid);
 }
 
 /* When list is hidden, give the notice normal bottom radius */
@@ -869,7 +869,7 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
 
 .user-multiselect {
     width:100%;
-    border:1px solid #ccc;
+    border:1px solid var(--border);
     border-radius:8px;
     padding:0.35rem;
     font-size:0.9rem;
@@ -879,72 +879,73 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
 
 /* Internal checkbox */
 .checkbox-label { display:flex; align-items:center; gap:0.5rem; font-weight:600; cursor:pointer; }
-.checkbox-label input[type=checkbox] { width:1rem; height:1rem; cursor:pointer; accent-color:#c0392b; }
+.checkbox-label input[type=checkbox] { width:1rem; height:1rem; cursor:pointer; accent-color:var(--red); }
 
 /* Preview */
-.preview-box   { background:#f9f9f9; border:1px solid #e0e0e0; border-radius:8px; padding:1rem; margin-top:0.5rem; }
-.preview-label { font-size:0.82rem; font-weight:700; color:#888; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.04em; }
+.preview-box   { background:var(--inner); border:1px solid var(--border); border-radius:8px; padding:1rem; margin-top:0.5rem; }
+.preview-label { font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.04em; }
 .preview-note  { font-weight:400; text-transform:none; font-style:italic; }
-.preview-body  { font-size:0.95rem; color:#333; line-height:1.6; }
+.preview-body  { font-size:0.95rem; color:var(--text); line-height:1.6; }
 
 /* Back link */
-.back-link { display:inline-block; font-size:0.9rem; color:#c0392b; text-decoration:none; font-weight:600; margin-bottom:0.6rem; }
+.back-link { display:inline-block; font-size:0.9rem; color:var(--red); text-decoration:none; font-weight:600; margin-bottom:0.6rem; }
 .back-link:hover { text-decoration:underline; }
 
-.log-toggle-link { font-size:0.9rem; color:#555; text-decoration:none; font-weight:600; }
-.log-toggle-link:hover { color:#c0392b; text-decoration:underline; }
+.log-toggle-link { font-size:0.9rem; color:var(--text-mid); text-decoration:none; font-weight:600; }
+.log-toggle-link:hover { color:var(--red); text-decoration:underline; }
 
 /* Message ID read-only display */
 .message-id-display {
     display:inline-block;
-    background:#f4f6f8;
-    border:1px solid #ddd;
+    background:var(--inner);
+    border:1px solid var(--border);
     border-radius:6px;
     padding:0.35rem 0.65rem;
     font-size:0.9rem;
-    color:#444;
+    color:var(--text-mid);
     margin-top:0.2rem;
 }
 .message-id-display code {
     background:none;
     padding:0;
     font-size:inherit;
-    color:#1a5276;
+    color:var(--red);
     font-weight:600;
 }
 
 /* Table */
 .name-link   { font-family:'Playfair Display',serif; font-weight:600; color:var(--red); text-decoration:none; font-size:15px; }
 .name-link:hover { text-decoration:underline; }
-.date-col    { font-size:0.82rem; color:#999; white-space:nowrap; }
-.empty-state { color:#999; padding:1rem 0; }
-.row-active td { background:#fff8f0; }
+.date-col    { font-size:0.82rem; color:var(--muted); white-space:nowrap; }
+.empty-state { color:var(--muted); padding:1rem 0; }
+.row-active td { background:var(--inner); }
 
 /* Badges */
 .badge          { display:inline-block; font-size:0.72rem; font-weight:700; padding:0.18rem 0.5rem; border-radius:20px; white-space:nowrap; }
-.badge-channel  { background:#dce8f8; color:#1a5276; }
-.badge-active   { background:#d4edda; color:#155724; }
+.badge-channel  { background:var(--inner); color:var(--text-mid); }
+.badge-active   { background:var(--purch-bg); color:var(--green); }
 .badge-inactive { background:#f8d7da; color:#721c24; }
 
 .role-badge-list { display:flex; flex-wrap:wrap; gap:0.3rem; }
-.badge-role-all_roles       { background:#888; color:#fff; font-style:italic; }
-.badge-role-admin           { background:#922b21; color:#fff; }
-.badge-role-secret_santa    { background:#1a5276; color:#fff; }
+.badge-role-all_roles       { background:var(--muted); color:#fff; font-style:italic; }
+.badge-role-admin           { background:var(--red); color:#fff; }
+.badge-role-secret_santa    { background:var(--gold-b); color:#fff; }
 .badge-role-wishlist_only   { background:#6c3483; color:#fff; }
-.badge-role-wishlist_gifter { background:#1e8449; color:#fff; }
+.badge-role-wishlist_gifter { background:var(--green); color:#fff; }
 
-.btn-success { background:#1e8449; color:#fff; }
-.btn-danger  { background:#c0392b; color:#fff; }
+.btn-success { background:var(--green); color:#fff; }
+.btn-success:hover { background:var(--green-b); }
+.btn-danger  { background:var(--red); color:#fff; }
 .btn-sm      { padding:0.3rem 0.7rem; font-size:0.85rem; }
 
 /* Template filters */
 .tpl-filters    { display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; }
 
 /* Log search + pagination */
-.dash-search    { padding:0.4rem 0.75rem; border:1px solid #ccc; border-radius:8px; font-size:0.9rem; min-width:180px; }
-.year-col       { font-size:0.85rem; color:#555; white-space:nowrap; }
+.dash-search    { padding:0.4rem 0.75rem; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; min-width:180px; }
+.year-col       { font-size:0.85rem; color:var(--text-mid); white-space:nowrap; }
 .pagination-row { display:flex; align-items:center; gap:0.6rem; padding:0.75rem 0 0.25rem; flex-wrap:wrap; }
-.page-info      { font-size:0.88rem; color:#666; min-width:100px; text-align:center; }
+.page-info      { font-size:0.88rem; color:var(--muted); min-width:100px; text-align:center; }
 </style>
 
 <script>
