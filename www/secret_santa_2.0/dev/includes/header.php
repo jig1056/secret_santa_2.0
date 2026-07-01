@@ -35,7 +35,7 @@ function navActive(string $script): string {
     <link rel="icon" type="image/png" sizes="32x32" href="<?= APP_URL ?>/assets/images/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="<?= APP_URL ?>/assets/images/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= APP_URL ?>/assets/images/apple-touch-icon.png">
-    <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css?v=9">
+    <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css?v=11">
     <meta name="app-url"         content="<?= APP_URL ?>">
     <meta name="session-timeout" content="<?= SESSION_TIMEOUT ?>">
 </head>
@@ -93,6 +93,7 @@ for ($i = 0; $i < 28; $i++) {
             <!-- Right side: admin links + user section -->
             <ul class="nav-end">
                 <?php if (isAdmin()): ?>
+                <li class="nav-divider nav-divider-gold"></li>
                 <li><a href="<?= APP_URL ?>/admin/users.php"        class="nav-link nav-link-sm<?= navActive('users.php') ?>">Users</a></li>
                 <li><a href="<?= APP_URL ?>/admin/messages.php"     class="nav-link nav-link-sm<?= navActive('messages.php') ?>">Messages</a></li>
                 <li><a href="<?= APP_URL ?>/admin/generate.php"     class="nav-link nav-link-sm<?= navActive('generate.php') ?>">Generate Matches</a></li>

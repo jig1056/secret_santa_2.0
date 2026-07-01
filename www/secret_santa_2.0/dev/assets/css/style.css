@@ -178,6 +178,9 @@ body {
     margin: 0 0.3rem;
     flex-shrink: 0;
 }
+.nav-divider-gold {
+    background: var(--gold);
+}
 
 /* Avatar + name */
 .nav-avatar-wrap {
