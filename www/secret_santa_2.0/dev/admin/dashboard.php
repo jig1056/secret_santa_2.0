@@ -92,7 +92,7 @@ require_once __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <!-- Per-user gift table -->
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-header-row">
         <div class="card-title" style="margin-bottom:0;">🎄 Gift List Status by User</div>
         <input type="text" id="dashSearch" placeholder="🔍 Search..." oninput="filterDash()" class="dash-search">
