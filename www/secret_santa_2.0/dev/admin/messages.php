@@ -383,7 +383,7 @@ require_once __DIR__ . '/../includes/header.php';
 <!-- ADD Template Form                                             -->
 <!-- ============================================================ -->
 <?php if ($addMode && !$editing): ?>
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-title">➕ New Message Template</div>
     <form method="POST" action="">
         <input type="hidden" name="action" value="add">
@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- ============================================================ -->
 <?php if ($editing): ?>
 <a href="<?= APP_URL ?>/admin/messages.php" class="back-link">← Return to List</a>
-<div class="card" id="editFormCard">
+<div class="card card-accent-red" id="editFormCard">
     <div class="card-title-row" style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:0.5rem;">
         <div class="card-title" style="margin-bottom:0;">✏️ Edit Template: <em><?= h($editing['MESSAGE_NAME']) ?></em></div>
         <div style="font-size:0.8rem;color:#999;white-space:nowrap;">Last updated: <?= date('M j, Y g:ia', strtotime($editing['UPDATED_AT'])) ?></div>
@@ -509,7 +509,7 @@ document.addEventListener('DOMContentLoaded', function () {
 $editingAllowedRoles = $templateRolesMap[$editing['MESSAGE_ID']] ?? [];
 $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['ROLE_ID'] === 'all_roles'));
 ?>
-<div class="card send-card" id="sendPanel" style="display:none;">
+<div class="card card-accent-red send-card" id="sendPanel" style="display:none;">
     <div class="card-title">📤 <em><?= h($editing['MESSAGE_NAME']) ?></em></div>
 
     <?php if (!empty($editingAllowedRoles)): ?>
@@ -610,7 +610,7 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
 <!-- ============================================================ -->
 <!-- Templates Table                                               -->
 <!-- ============================================================ -->
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-header-row">
         <div class="card-title" style="margin-bottom:0;">📋 Message Templates (<?= count($templates) ?>)</div>
         <div class="tpl-filters">
@@ -797,7 +797,7 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
 .role-grid-row[data-role="wishlist_gifter"] { border-left-color:var(--green); }
 
 /* Send panel */
-.send-card { border-left:4px solid var(--green); position:relative; }
+.send-card { position:relative; }
 
 /* Sending overlay */
 #sendingOverlay {
