@@ -111,7 +111,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php foreach ($userGifts as $user):
 
                     $pct = min(100, round($user['GIFT_COUNT'] / 5 * 100)); // 5 gifts = 100%
-                    $barColor = $user['GIFT_COUNT'] == 0 ? '#e74c3c' : ($user['GIFT_COUNT'] < 3 ? '#e67e22' : '#1e8449');
+                    $barColor = $user['GIFT_COUNT'] == 0 ? '#8B2020' : ($user['GIFT_COUNT'] < 3 ? '#B5892A' : '#2A6B3C');
                 ?>
                 <tr data-name="<?= strtolower(h($user['FIRST_NAME'] . ' ' . $user['LAST_NAME'])) ?>">
                     <td>
@@ -145,43 +145,43 @@ require_once __DIR__ . '/../includes/header.php';
 @media (max-width: 700px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
 
 .stat-card {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
     padding: 0.5rem 0.9rem;
     text-align: center;
-    border-top: 4px solid #c0392b;
+    border-top: 4px solid var(--red);
 }
-.stat-card-green { border-top-color: #1e8449; }
-.stat-card-gold  { border-top-color: #d4ac0d; }
+.stat-card-green { border-top-color: var(--green); }
+.stat-card-gold  { border-top-color: var(--gold); }
 .stat-main  { display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
 .stat-icon  { font-size: 1.2rem; }
-.stat-value { font-size: 1.4rem; font-weight: 700; color: #212529; line-height: 1; }
-.stat-label { font-size: 0.78rem; color: #777; margin-top: 0.15rem; }
+.stat-value { font-size: 1.4rem; font-weight: 700; color: var(--text); line-height: 1; font-family: 'Playfair Display', serif; }
+.stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
 
 /* Dashboard table */
 .card-header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
-.dash-search { padding: 0.4rem 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 0.9rem; min-width: 200px; }
+.dash-search { padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; min-width: 200px; }
 
 .gift-count      { font-weight: 700; font-size: 1.05rem; }
-.count-zero      { color: #c0392b; }
+.count-zero      { color: var(--red); }
 
-.progress-wrap   { background: #eee; border-radius: 20px; height: 8px; width: 120px; overflow: hidden; }
+.progress-wrap   { background: var(--inner); border-radius: 20px; height: 8px; width: 120px; overflow: hidden; }
 .progress-bar    { height: 100%; border-radius: 20px; transition: width 0.3s; }
-.progress-label  { font-size: 0.75rem; color: #888; margin-top: 0.2rem; }
+.progress-label  { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
 
 .badge          { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 20px; white-space: nowrap; }
-.badge-admin    { background: #922b21; color: #fff; }
-.badge-standard { background: #e8e8e8; color: #444; }
-.user-id-small  { font-size: 0.75rem; color: #999; margin-top: 0.1rem; }
-.user-name-link { font-weight: 600; color: #c0392b; text-decoration: none; }
+.badge-admin    { background: var(--red); color: #fff; }
+.badge-standard { background: var(--inner); color: var(--text-mid); }
+.user-id-small  { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+.user-name-link { font-weight: 600; color: var(--red); text-decoration: none; font-family: 'Playfair Display', serif; }
 .user-name-link:hover { text-decoration: underline; }
 
 th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
-th.sortable:hover { background: #e8e8e8; }
-.sort-icon { font-size: 0.75rem; color: #999; }
-th.sort-asc .sort-icon::after  { content: " ▲"; color: #c0392b; }
-th.sort-desc .sort-icon::after { content: " ▼"; color: #c0392b; }
+th.sortable:hover { background: var(--purch-bg); }
+.sort-icon { font-size: 0.75rem; color: var(--muted); }
+th.sort-asc .sort-icon::after  { content: " ▲"; color: var(--red); }
+th.sort-desc .sort-icon::after { content: " ▼"; color: var(--red); }
 
 .quick-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 </style>
