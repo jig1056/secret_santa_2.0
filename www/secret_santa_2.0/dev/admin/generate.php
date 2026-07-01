@@ -237,28 +237,28 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <style>
-.status-banner  { padding: 1.25rem 1.5rem; }
-.banner-green   { background: linear-gradient(135deg, #1e8449, #145a32); color: #fff; }
-.banner-gold    { background: linear-gradient(135deg, #d4ac0d, #9a7d0a); color: #fff; }
+.status-banner  { padding: 1.25rem 1.5rem; border-radius: var(--radius); }
+.banner-green   { background: linear-gradient(135deg, var(--green), #1d4f29); color: #fff; }
+.banner-gold    { background: linear-gradient(135deg, var(--gold), var(--gold-b)); color: #fff; }
 .banner-inner   { display: flex; align-items: center; gap: 1rem; }
 .banner-icon    { font-size: 2rem; flex-shrink: 0; }
-.banner-title   { font-size: 1.05rem; font-weight: 700; }
-.banner-sub     { font-size: 0.9rem; opacity: 0.85; margin-top: 0.2rem; }
+.banner-title   { font-size: 1.05rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+.banner-sub     { font-size: 0.9rem; opacity: 0.9; margin-top: 0.2rem; }
 
 .action-row     { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
-.action-note    { font-size: 0.9rem; color: #666; margin-top: 0.25rem; }
+.action-note    { font-size: 0.9rem; color: var(--muted); margin-top: 0.25rem; }
 .btn-lg         { padding: 0.65rem 1.5rem; font-size: 1rem; }
-.btn-danger     { background: #c0392b; color: #fff; }
-.btn-warning    { background: #e67e22; color: #fff; }
+.btn-warning    { background: var(--gold-b); color: #fff; }
+.btn-warning:hover { background: var(--gold); }
 
-.matches-note       { font-size: 0.88rem; color: #888; margin-bottom: 0.75rem; font-style: italic; }
-.match-num          { color: #aaa; font-size: 0.85rem; width: 30px; }
+.matches-note       { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; font-style: italic; }
+.match-num          { color: var(--muted); font-size: 0.85rem; width: 30px; }
 .card-header-row    { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
-.matches-hidden-msg { text-align: center; padding: 1.5rem; color: #888; font-size: 1rem; background: #f9f9f9; border-radius: 8px; border: 2px dashed #ddd; }
+.matches-hidden-msg { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 1rem; background: var(--inner); border-radius: var(--radius-sm); border: 2px dashed var(--border); }
 .matches-hidden-msg span { font-size: 1.5rem; display: block; margin-bottom: 0.4rem; }
 
 .user-pool      { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.pool-chip      { background: #f0f0f0; border-radius: 20px; padding: 0.3rem 0.85rem; font-size: 0.88rem; color: #444; border: 1px solid #ddd; }
+.pool-chip      { background: var(--inner); border-radius: 20px; padding: 0.3rem 0.85rem; font-size: 0.88rem; color: var(--text-mid); border: 1px solid var(--border); }
 </style>
 
 <script>
