@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- USERS TABLE (hidden while editing or adding)                  -->
 <!-- ============================================================ -->
 <?php if (!$editing && !$addMode && !isset($_GET['report'])): ?>
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-title">👥 All Users (<?= count($users) ?>)</div>
 
     <div class="filter-bar">
