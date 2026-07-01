@@ -137,7 +137,7 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <!-- Action buttons -->
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-title">⚙️ Actions</div>
 
     <?php if (count($users) < 2): ?>
@@ -182,7 +182,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Current matches table -->
 <?php if ($matchesDone && !empty($existingMatches)): ?>
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-header-row">
         <div class="card-title" style="margin-bottom:0;">🤫 <?= h($xmasYear) ?> Match Assignments</div>
         <button class="btn btn-secondary btn-sm" id="revealBtn"
@@ -225,7 +225,7 @@ require_once __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <!-- Active users in pool -->
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-title">👥 Secret Santa Participants (<?= count($users) ?>)</div>
     <div class="user-pool">
         <?php foreach ($users as $user): ?>
