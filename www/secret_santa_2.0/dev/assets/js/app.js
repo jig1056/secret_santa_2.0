@@ -31,6 +31,21 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Admin menu dropdown
+    const adminToggle   = document.getElementById('navAdminToggle');
+    const adminDropdown = adminToggle ? adminToggle.closest('.nav-admin-dropdown') : null;
+    if (adminToggle && adminDropdown) {
+        adminToggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            adminDropdown.classList.toggle('open');
+        });
+        document.addEventListener('click', function (e) {
+            if (!adminDropdown.contains(e.target)) {
+                adminDropdown.classList.remove('open');
+            }
+        });
+    }
+
     // Auto-dismiss alerts: success after 4s, warnings after 15s, errors after 30s
     document.querySelectorAll('.alert').forEach(function (el) {
         var delay = el.classList.contains('alert-error') ? 30000 : el.classList.contains('alert-warning') ? 15000 : 4000;

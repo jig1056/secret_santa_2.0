@@ -182,6 +182,66 @@ body {
     background: var(--gold);
 }
 
+/* Admin dropdown */
+.nav-admin-dropdown {
+    position: relative;
+}
+.nav-admin-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: 'Lato', sans-serif;
+}
+.nav-admin-caret {
+    font-size: 0.7em;
+    transition: transform 0.18s;
+}
+.nav-admin-dropdown.open .nav-admin-caret {
+    transform: rotate(180deg);
+}
+.nav-admin-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 190px;
+    margin-top: 0.4rem;
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-h);
+    border-left: 3px solid var(--gold);
+    list-style: none;
+    padding: 0.4rem;
+    z-index: 300;
+}
+.nav-admin-dropdown.open .nav-admin-menu {
+    display: flex;
+    flex-direction: column;
+}
+.nav-admin-menu .nav-link {
+    color: var(--text-mid);
+    width: 100%;
+}
+.nav-admin-menu .nav-link:hover {
+    background: var(--inner);
+    color: var(--text);
+}
+.nav-admin-menu .nav-link.active {
+    color: var(--red);
+}
+
+@media (max-width: 900px) {
+    .nav-admin-menu {
+        position: static;
+        box-shadow: none;
+        margin-top: 0.25rem;
+        width: 100%;
+    }
+}
+
 /* Avatar + name */
 .nav-avatar-wrap {
     display: flex;
