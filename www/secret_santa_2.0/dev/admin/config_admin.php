@@ -119,7 +119,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Edit Form (shown when editing a key) -->
 <?php if ($editing): ?>
-<div class="card" id="configForm">
+<div class="card card-accent-red" id="configForm">
     <div class="card-title">✏️ Edit Config: <code class="key-code"><?= h($editing['CONFIG_KEY']) ?></code></div>
     <form method="POST" action="">
         <input type="hidden" name="action"     value="update">
@@ -160,7 +160,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Add Form (shown when ?add=1 or add error) -->
 <?php if ($addMode && !$editing): ?>
-<div class="card" id="configForm">
+<div class="card card-accent-red" id="configForm">
     <div class="card-title">+ Add New Config Key</div>
     <form method="POST" action="">
         <input type="hidden" name="action" value="add">
@@ -194,7 +194,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <?php if (!$editing && !$addMode): ?>
 <!-- Config table -->
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-header-row">
         <div class="card-title" style="margin-bottom:0;">⚙️ All Config Keys (<?= count($configs) ?>)</div>
         <input type="text" id="configSearch" placeholder="🔍 Search keys..." oninput="filterConfig()" class="dash-search">
@@ -242,7 +242,7 @@ require_once __DIR__ . '/../includes/header.php';
     </button>
 </div>
 
-<div class="card init-card" id="initCard" style="display:none;">
+<div class="card card-accent-red init-card" id="initCard" style="display:none;">
     <div class="card-header-row">
         <div class="card-title" style="margin-bottom:0;">🎄 Initialize New Season</div>
         <button type="button" class="btn btn-secondary btn-sm" onclick="hideInitSection()">✖ Hide</button>
