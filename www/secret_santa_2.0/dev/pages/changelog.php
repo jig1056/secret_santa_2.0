@@ -225,14 +225,14 @@ require_once __DIR__ . '/../includes/header.php';
 .changelog { max-width: 780px; }
 
 .cl-version {
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     padding: 1.5rem 1.75rem;
     margin-bottom: 1.25rem;
-    border-left: 5px solid #c0392b;
+    border-left: 5px solid var(--red);
 }
-.cl-version-older { border-left-color: #ccc; }
+.cl-version-older { border-left-color: var(--border); }
 
 .cl-version-header {
     display: flex;
@@ -243,7 +243,7 @@ require_once __DIR__ . '/../includes/header.php';
 }
 
 .cl-badge {
-    background: #c0392b;
+    background: var(--red);
     color: #fff;
     font-size: 0.85rem;
     font-weight: 700;
@@ -252,18 +252,19 @@ require_once __DIR__ . '/../includes/header.php';
     white-space: nowrap;
 }
 .cl-badge-old {
-    background: #aaa;
+    background: var(--muted);
 }
 
 .cl-version-title {
+    font-family: 'Playfair Display', serif;
     font-size: 1.15rem;
     font-weight: 700;
-    color: #212529;
+    color: var(--text);
 }
 
 .cl-version-date {
     font-size: 0.88rem;
-    color: #999;
+    color: var(--muted);
     margin-left: auto;
 }
 
@@ -278,7 +279,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 .cl-items li {
     font-size: 0.95rem;
-    color: #444;
+    color: var(--text-mid);
     line-height: 1.55;
     padding-left: 1.25rem;
     position: relative;
@@ -288,12 +289,12 @@ require_once __DIR__ . '/../includes/header.php';
     content: '✓';
     position: absolute;
     left: 0;
-    color: #c0392b;
+    color: var(--red);
     font-weight: 700;
 }
 
 .cl-version-older .cl-items li::before {
-    color: #aaa;
+    color: var(--muted);
 }
 </style>
 
