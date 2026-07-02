@@ -102,6 +102,7 @@ for ($i = 0; $i < 28; $i++) {
                         <li><a href="<?= APP_URL ?>/admin/generate.php"     class="nav-link nav-link-sm<?= navActive('generate.php') ?>">Generate Matches</a></li>
                         <li><a href="<?= APP_URL ?>/admin/dashboard.php"    class="nav-link nav-link-sm<?= navActive('dashboard.php') ?>">Dashboard</a></li>
                         <li><a href="<?= APP_URL ?>/admin/config_admin.php" class="nav-link nav-link-sm<?= navActive('config_admin.php') ?>">Config</a></li>
+                        <li><a href="<?= APP_URL ?>/admin/backup.php"       class="nav-link nav-link-sm<?= navActive('backup.php') ?>">Backup</a></li>
                     </ul>
                 </li>
                 <li class="nav-divider"></li>

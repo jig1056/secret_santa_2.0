@@ -118,10 +118,10 @@ require_once __DIR__ . '/../includes/header.php';
     <a href="<?= APP_URL ?>/admin/dashboard.php" class="btn btn-secondary">← Back to Dashboard</a>
 </div>
 
-<div class="card">
+<div class="card card-accent-red">
     <div class="card-title">Backup: <?= h(DB_NAME) ?> <span class="env-badge env-<?= APP_ENV ?>"><?= strtoupper(APP_ENV) ?></span></div>
 
-    <p style="margin-bottom:1.25rem;color:#555;line-height:1.7;">
+    <p style="margin-bottom:1.25rem;color:var(--text-mid);line-height:1.7;">
         This will generate a complete SQL backup of all Secret Santa tables in the
         <strong><?= h(DB_NAME) ?></strong> database — including table structures and all data.
         The file will download to your computer as a <code>.sql</code> file.
@@ -143,9 +143,9 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<div class="card" style="border-left:4px solid #e67e22;">
-    <div class="card-title" style="color:#e67e22;">⚠️ Before Running Migrations</div>
-    <ol style="color:#555;line-height:1.9;padding-left:1.25rem;margin:0;">
+<div class="card" style="border-left:4px solid var(--gold-b);">
+    <div class="card-title" style="color:var(--gold-b);">⚠️ Before Running Migrations</div>
+    <ol style="color:var(--text-mid);line-height:1.9;padding-left:1.25rem;margin:0;">
         <li>Download a backup using the button above.</li>
         <li>Verify the <code>.sql</code> file looks correct before proceeding.</li>
         <li>Run your migration SQL against <strong>HLDEV</strong> first and test thoroughly.</li>
@@ -162,14 +162,14 @@ require_once __DIR__ . '/../includes/header.php';
     padding:0.15rem 0.55rem; border-radius:20px; vertical-align:middle;
     margin-left:0.5rem; letter-spacing:0.05em;
 }
-.env-dev { background:#d4edda; color:#155724; }
-.env-prd { background:#f8d7da; color:#721c24; }
+.env-dev { background:var(--purch-bg); color:var(--green); }
+.env-prd { background:var(--red); color:#fff; }
 
-.backup-table-label { font-size:0.82rem; font-weight:700; color:#888; text-transform:uppercase;
+.backup-table-label { font-size:0.82rem; font-weight:700; color:var(--muted); text-transform:uppercase;
     letter-spacing:0.04em; margin-bottom:0.5rem; }
 .backup-tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
-.backup-tag  { background:#f4f6f8; border:1px solid #dde; border-radius:6px;
-    font-size:0.82rem; padding:0.2rem 0.6rem; font-family:monospace; color:#333; }
+.backup-tag  { background:var(--inner); border:1px solid var(--border); border-radius:6px;
+    font-size:0.82rem; padding:0.2rem 0.6rem; font-family:monospace; color:var(--text-mid); }
 
 .btn-lg { font-size:1rem; padding:0.65rem 1.4rem; }
 

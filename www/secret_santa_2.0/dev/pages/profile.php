@@ -96,7 +96,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="profile-grid">
 
     <!-- Profile Info Form -->
-    <div class="card">
+    <div class="card card-accent-red">
         <div class="card-title">📝 Personal Information</div>
         <form method="POST" action="">
 
@@ -165,7 +165,7 @@ require_once __DIR__ . '/../includes/header.php';
 
     <!-- Account Info sidebar -->
     <div class="sidebar">
-        <div class="card">
+        <div class="card card-accent-red">
             <div class="card-title">🪪 Account Details</div>
             <div class="detail-row">
                 <span class="detail-label">User ID</span>
@@ -204,27 +204,27 @@ require_once __DIR__ . '/../includes/header.php';
 .form-row    { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
 
-.required    { color: #c0392b; }
-.optional    { color: #999; font-weight: 400; font-size: 0.85rem; }
-.section-note{ font-size: 0.88rem; color: #888; margin-bottom: 0.75rem; }
+.required    { color: var(--red); }
+.optional    { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.section-note{ font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }
 .form-actions{ display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap; }
 
-.detail-row   { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; }
+.detail-row   { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--divider); }
 .detail-row:last-child { border-bottom: none; }
-.detail-label { font-size: 0.85rem; color: #888; }
-.detail-value { font-size: 0.82rem; background: #f4f6f8; border: 1px solid #ddd; border-radius: 4px; padding: 0.15rem 0.45rem; font-family: monospace; color: #c0392b; }
+.detail-label { font-size: 0.85rem; color: var(--muted); }
+.detail-value { font-size: 0.82rem; background: var(--inner); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.45rem; font-family: monospace; color: var(--red); }
 
 .badge          { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 20px; }
-.badge-admin    { background: #922b21; color: #fff; }
-.badge-standard { background: #e8e8e8; color: #444; }
-.badge-active   { background: #d4edda; color: #155724; }
+.badge-admin    { background: var(--red); color: #fff; }
+.badge-standard { background: var(--inner); color: var(--text-mid); }
+.badge-active   { background: var(--purch-bg); color: var(--green); }
 
-.tip-card   { background: #f9fdf9; border-left: 4px solid #1e8449; }
-.tip-list   { padding-left: 1.1rem; font-size: 0.88rem; color: #555; line-height: 1.8; }
+.tip-card   { background: var(--purch-bg); border-left: 4px solid var(--green); }
+.tip-list   { padding-left: 1.1rem; font-size: 0.88rem; color: var(--text-mid); line-height: 1.8; }
 
 .match-msg  { font-size: 0.82rem; margin-top: 0.3rem; font-weight: 600; }
-.match-ok   { color: #1e8449; }
-.match-fail { color: #c0392b; }
+.match-ok   { color: var(--green); }
+.match-fail { color: var(--red); }
 </style>
 
 <script>
