@@ -84,15 +84,15 @@ $xmasYear = getConfig('XMAS_YEAR', date('Y'));
     <style>
         body { justify-content: center; align-items: center; background: #7b1212; overflow: hidden; }
         #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        .login-card { position: relative; z-index: 1; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.35); padding: 2rem; width: 100%; max-width: 400px; margin: 2rem auto; }
-        .login-title { text-align: center; font-size: 1.5rem; font-weight: 700; color: #922b21; margin-bottom: 0.25rem; }
-        .login-sub   { text-align: center; color: #6c757d; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .login-card { position: relative; z-index: 1; background: var(--card); border-radius: var(--radius); box-shadow: 0 4px 24px rgba(0,0,0,0.35); padding: 2rem; width: 100%; max-width: 400px; margin: 2rem auto; }
+        .login-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--red); margin-bottom: 0.25rem; }
+        .login-sub   { text-align: center; color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
         .back-link   { text-align: center; margin-top: 1rem; font-size: 0.85rem; }
-        .back-link a { color: #c0392b; text-decoration: none; }
+        .back-link a { color: var(--red); text-decoration: none; }
         .back-link a:hover { text-decoration: underline; }
         .match-msg  { font-size: 0.82rem; margin-top: 0.3rem; font-weight: 600; }
-        .match-ok   { color: #1e8449; }
-        .match-fail { color: #c0392b; }
+        .match-ok   { color: var(--green); }
+        .match-fail { color: var(--red); }
     </style>
 </head>
 <body>
