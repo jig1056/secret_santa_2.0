@@ -56,13 +56,13 @@ $timeout = isset($_GET['reason']) && $_GET['reason'] === 'timeout';
     <title>Welcome to Secret Santa <?= h($xmasYear) ?></title>
     <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css">
     <style>
-        body { justify-content: center; align-items: center; background: #7b1212; overflow: hidden; }
+        body { justify-content: center; align-items: center; background: var(--red-dark); overflow: hidden; }
         #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        .login-card { position: relative; z-index: 1; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.35); padding: 2rem; width: 100%; max-width: 400px; margin: 2rem auto; }
-        .login-title { text-align: center; font-size: 1.5rem; font-weight: 700; color: #922b21; margin-bottom: 0.25rem; }
-        .login-sub   { text-align: center; color: #6c757d; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .login-card { position: relative; z-index: 1; background: var(--card); border-radius: var(--radius); box-shadow: 0 4px 24px rgba(0,0,0,0.35); padding: 2rem; width: 100%; max-width: 400px; margin: 2rem auto; }
+        .login-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--red); margin-bottom: 0.25rem; }
+        .login-sub   { text-align: center; color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
         .remember-row   { margin: 0.75rem 0 0.25rem; }
-        .remember-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #555; cursor: pointer; }
+        .remember-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text-mid); cursor: pointer; }
         .remember-label input { width: auto; margin: 0; }
     </style>
 </head>
@@ -100,7 +100,7 @@ $timeout = isset($_GET['reason']) && $_GET['reason'] === 'timeout';
     </form>
 
     <p style="text-align:center;margin-top:1rem;font-size:0.85rem;">
-        <a href="<?= APP_URL ?>/forgot_password.php" style="color:#c0392b;">Forgot your password?</a>
+        <a href="<?= APP_URL ?>/forgot_password.php" style="color:var(--red);">Forgot your password?</a>
     </p>
 </div>
 <script src="<?= APP_URL ?>/assets/js/app.js"></script>
