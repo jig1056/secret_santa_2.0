@@ -56,7 +56,7 @@ $timeout = isset($_GET['reason']) && $_GET['reason'] === 'timeout';
     <title>Welcome to Secret Santa <?= h($xmasYear) ?></title>
     <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css">
     <style>
-        body { justify-content: center; align-items: center; background: var(--red-dark); overflow: hidden; }
+        body { justify-content: center; align-items: center; background: #7b1212; overflow: hidden; }
         #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
         .login-card { position: relative; z-index: 1; background: var(--card); border-radius: var(--radius); box-shadow: 0 4px 24px rgba(0,0,0,0.35); padding: 2rem; width: 100%; max-width: 400px; margin: 2rem auto; }
         .login-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--red); margin-bottom: 0.25rem; }
