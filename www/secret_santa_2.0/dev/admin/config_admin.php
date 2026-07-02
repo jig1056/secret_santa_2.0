@@ -288,48 +288,48 @@ require_once __DIR__ . '/../includes/header.php';
 .form-row     { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
 
-.required { color: #c0392b; }
-.optional { color: #999; font-weight: 400; font-size: 0.85rem; }
+.required { color: var(--red); }
+.optional { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
 .form-actions { margin-top: 0.5rem; }
 .form-actions .btn { min-width: 140px; text-align: center; }
 
-.input-disabled { background: #f4f6f8; color: #888; cursor: not-allowed; width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
-.field-hint     { font-size: 0.8rem; color: #999; margin-top: 0.3rem; }
+.input-disabled { background: var(--inner); color: var(--muted); cursor: not-allowed; width: 100%; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+.field-hint     { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
 
-.key-code   { background: #f4f6f8; border: 1px solid #ddd; border-radius: 4px; padding: 0.15rem 0.45rem; font-size: 0.88rem; font-family: monospace; color: #c0392b; white-space: nowrap; }
+.key-code   { background: var(--inner); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.45rem; font-size: 0.88rem; font-family: monospace; color: var(--red); white-space: nowrap; }
 .key-link   { text-decoration: none; }
-.key-link:hover .key-code { background: #fde8e8; border-color: #c0392b; }
+.key-link:hover .key-code { background: var(--purch-bg); border-color: var(--red); }
 
-.desc-col   { font-size: 0.85rem; color: #666; max-width: 280px; }
-.date-col   { font-size: 0.82rem; color: #999; }
-.muted      { color: #aaa; }
+.desc-col   { font-size: 0.85rem; color: var(--text-mid); max-width: 280px; }
+.date-col   { font-size: 0.82rem; color: var(--muted); }
+.muted      { color: var(--muted); }
 .nowrap     { white-space: nowrap; }
 
-.row-active td { background: #fff8f0; }
+.row-active td { background: var(--inner); }
 
-.btn-danger { background: #c0392b; color: #fff; }
+.btn-danger { background: var(--red); color: #fff; }
 .btn-danger:hover { opacity: 0.85; }
 .card-header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
-.dash-search { padding: 0.4rem 0.75rem; border: 1px solid #ccc; border-radius: 8px; font-size: 0.9rem; min-width: 200px; }
+.dash-search { padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; min-width: 200px; }
 
 /* Sortable headers */
 .sortable-th    { cursor: pointer; user-select: none; white-space: nowrap; }
-.sortable-th:hover { color: #c0392b; }
-.sort-active    { color: #c0392b; }
+.sortable-th:hover { color: var(--red); }
+.sort-active    { color: var(--red); }
 .sort-icon      { font-size: 0.75rem; opacity: 0.8; }
 
 /* Pagination */
 .pagination-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0 0.25rem; flex-wrap: wrap; }
-.page-info      { font-size: 0.88rem; color: #666; min-width: 100px; text-align: center; }
+.page-info      { font-size: 0.88rem; color: var(--muted); min-width: 100px; text-align: center; }
 .btn-sm         { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
 
 /* Initialize card */
-.init-card      { border-left: 4px solid #c0392b; }
-.init-desc      { font-size: 0.95rem; color: #555; margin-bottom: 1rem; line-height: 1.6; }
+.init-card      { border-left: 4px solid var(--red); }
+.init-desc      { font-size: 0.95rem; color: var(--text-mid); margin-bottom: 1rem; line-height: 1.6; }
 .init-confirm-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
-.init-label     { font-size: 0.9rem; color: #555; width: 100%; margin-bottom: 0.25rem; }
-.init-confirm-row input { padding: 0.5rem 0.75rem; border: 2px solid #c0392b; border-radius: 8px; font-size: 1rem; width: 180px; }
-.init-confirm-row input:focus { outline: none; box-shadow: 0 0 0 3px rgba(192,57,43,0.2); }
+.init-label     { font-size: 0.9rem; color: var(--text-mid); width: 100%; margin-bottom: 0.25rem; }
+.init-confirm-row input { padding: 0.5rem 0.75rem; border: 2px solid var(--red); border-radius: 8px; font-size: 1rem; width: 180px; }
+.init-confirm-row input:focus { outline: none; box-shadow: 0 0 0 3px rgba(139,32,32,0.2); }
 </style>
 
 <script>
