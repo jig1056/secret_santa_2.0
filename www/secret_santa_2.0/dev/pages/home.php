@@ -39,9 +39,9 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Welcome heading -->
 <div class="home-welcome">
-    <span class="section-label">✦ Welcome Back ✦</span>
+    <span class="section-label">✦ Merry Christmas and Happy Holidays ✦</span>
     <h1 class="home-h1">Welcome, <em><?= h($_SESSION['FIRST_NAME']) ?></em>!</h1>
-    <p class="home-subtitle">The season of giving is here — let's make it magical.</p>
+    <p class="home-subtitle">The most wonderful time of the year is here — let’s make it merry, bright, and magical!</p>
 </div>
 
 <!-- Dashboard card grid -->
