@@ -464,6 +464,10 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
+<div style="margin-top:1.5rem;">
+    <a href="<?= APP_URL ?>/pages/wishlists.php" class="back-link">← Kids' Christmas Lists</a>
+</div>
+
 <?php else: ?>
 <!-- ============================================================ -->
 <!-- LIST VIEW: all assigned children                             -->
@@ -518,10 +522,6 @@ require_once __DIR__ . '/../includes/header.php';
     <?php endforeach; ?>
 </div>
 <?php endif; ?>
-
-<div style="margin-top:1.5rem;">
-    <a href="<?= APP_URL ?>/pages/wishlists.php" class="back-link">← Kids' Christmas Lists</a>
-</div>
 
 <?php endif; ?>
 
