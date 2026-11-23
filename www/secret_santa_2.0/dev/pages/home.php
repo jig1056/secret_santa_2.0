@@ -74,7 +74,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="dash-card-title">🤫 Your Secret Santa Match</div>
         <p class="dash-card-desc">
             <?php if ($match): ?>
-                You are gifting <strong><?= h($match['FIRST_NAME']) ?></strong> this year!
+                Shhh… you're <strong><?= h($match['FIRST_NAME']) ?></strong>'s Secret Santa this year!
             <?php else: ?>
                 Matches haven't been generated yet. Check back soon!
             <?php endif; ?>
