@@ -86,7 +86,7 @@ for ($i = 0; $i < 28; $i++) {
                 <?php endif; ?>
 
                 <?php if (hasRole('wishlist_gifter')): ?>
-                <li><a href="<?= APP_URL ?>/pages/wishlists.php" class="nav-link<?= navActive('wishlists.php') ?>">Kid's Christmas List</a></li>
+                <li><a href="<?= APP_URL ?>/pages/wishlists.php" class="nav-link<?= navActive('wishlists.php') ?>">Kids' Christmas Lists</a></li>
                 <?php endif; ?>
             </ul>
 

@@ -471,8 +471,8 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="page-header" style="margin-bottom:2rem;">
     <div>
-        <span class="section-label">✦ Kid's Christmas Lists</span>
-        <h1 class="page-title" style="margin-bottom:0;">🎄 Kid's Christmas List</h1>
+        <span class="section-label">✦ Kids' Christmas Lists</span>
+        <h1 class="page-title" style="margin-bottom:0;">🎄 Kids' Christmas Lists</h1>
     </div>
 </div>
 
@@ -520,7 +520,7 @@ require_once __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <div style="margin-top:1.5rem;">
-    <a href="<?= APP_URL ?>/pages/wishlists.php" class="back-link">← Kid's Christmas List</a>
+    <a href="<?= APP_URL ?>/pages/wishlists.php" class="back-link">← Kids' Christmas Lists</a>
 </div>
 
 <?php endif; ?>
