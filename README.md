@@ -210,10 +210,44 @@ When composing messages in the Message Center, these placeholders are replaced p
 
 ## Deployment
 
-The project uses rsync for deployment. A deploy script reads `.rsync-exclude` to skip dev-only files. Run from the project root:
+Deployment uses a `deploy` shell function (defined in the maintainer's zsh config, not in this repo) that commits changes and rsyncs the project to the server. **Run it from the project root** — it reads `.rsync-config.json` and `.rsync-exclude` from the current directory.
+
+### Commit + deploy in one step
 
 ```bash
-rsync -avz --exclude-from=.rsync-exclude ./www/secret_santa_2.0/dev/ user@server:/var/www/secret_santa_2.0/dev/
+deploy -u "Commit subject" "Optional commit body"
+```
+
+This shows `git status` and the diff, runs `git add -A` and `git commit`, then syncs to the server with no prompts.
+
+### Interactive deploy
+
+```bash
+deploy
+```
+
+Shows the pending changes, asks whether to commit (and prompts for a message), shows a dry run of what will sync, and asks for confirmation before syncing.
+
+### Notes
+
+- `deploy` does **not** push to GitHub — run `git push` afterwards.
+- The sync does **not** delete files on the server that were removed locally; remove those by hand.
+- `.rsync-config.json` (gitignored) supplies the target:
+
+  ```json
+  {
+      "user": "your-ssh-user",
+      "host": "your-server",
+      "remote_path": "/path/on/server/"
+  }
+  ```
+
+- `.rsync-exclude` lists files that are never synced (git metadata, secrets, docs, SQL, etc.).
+
+Without the `deploy` function, the equivalent sync is:
+
+```bash
+rsync -rtz --itemize-changes --exclude-from=.rsync-exclude ./ user@server:/path/on/server/
 ```
 
 ---
