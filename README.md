@@ -150,7 +150,9 @@ All demo accounts use the password **`changeme`**. Log in as `alice@example.com`
 
 ### 5. Configure nginx (or Apache)
 
-Point your server root to `www/secret_santa_2.0/dev/` and ensure PHP is enabled. A basic nginx block:
+Point your server root to `www/secret_santa_2.0/dev/` and ensure PHP is enabled.
+
+> **Important:** the web root contains files that must never be served to browsers — `secret_santa_env.conf` (DB host/name), `vendor/` (Composer libraries) and `includes/` (internal PHP). A default nginx config will happily serve them. The lockdown blocks below return `403` for these; keep them above `location /`.
 
 ```nginx
 server {
@@ -160,6 +162,21 @@ server {
     root /path/to/www/secret_santa_2.0/dev;
     index index.php;
 
+    # ── Lockdown: never serve private files ──
+    # Allow ACME/Let's Encrypt challenges (must come before the dot-file block)
+    location ^~ /.well-known/ { allow all; }
+
+    # Hidden files (.git, .env, etc.)
+    location ~ /\. { deny all; }
+
+    # Config, docs, data and dependency files (e.g. secret_santa_env.conf)
+    location ~* \.(conf|md|sql|json|lock|log|ini|bak)$ { deny all; }
+
+    # Composer libraries and include files — only pages/ and admin/ are entry points
+    location ^~ /vendor/   { deny all; }
+    location ^~ /includes/ { deny all; }
+
+    # ── Normal handling ──
     location / {
         try_files $uri $uri/ =404;
     }
@@ -171,6 +188,14 @@ server {
     }
 }
 ```
+
+Test and reload nginx, then confirm the lockdown — this should print `403`:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://your-dev-domain.com/secret_santa_env.conf
+```
+
+If you use Apache instead, deny the same paths (`secret_santa_env.conf`, `vendor/`, `includes/`, dot-files) with `<FilesMatch>` / `<DirectoryMatch>` rules.
 
 ### 6. First login
 
@@ -255,7 +280,7 @@ rsync -rtz --itemize-changes --exclude-from=.rsync-exclude ./ user@server:/path/
 ## Security Notes
 
 - All secrets are managed by Infisical — no credentials are hardcoded or committed to the repo
-- The `secret_santa_env.conf` file is gitignored and must be deployed manually
+- The `secret_santa_env.conf` file is gitignored and must be deployed manually — it sits in the web root, so the web server must be configured to block it (see step 5)
 - Database backups (downloadable from the admin panel) contain real user data — store them securely and never commit them
 - The git history may contain old rotated credentials if the repo was previously private; run `git filter-repo` to scrub before making it public
 - `display_errors` is automatically disabled in production (`APP_ENV=prd`)
