@@ -13,3 +13,4 @@ sql/*
 .rsync-exclude
 .rsync-config.json
 deploy
+scripts/

@@ -1,6 +1,6 @@
 # Secret Santa 2.0
 
-A private, self-hosted web app for managing a family or group Secret Santa gift exchange. Built with PHP 8.4, MySQL 8.0, and PHPMailer. Features user management, wish lists, automated Santa matching, email notifications, and an admin dashboard.
+A private, self-hosted web app for managing a family or group Secret Santa gift exchange. Built with PHP 8.5, MySQL 8.0, and PHPMailer. Features user management, wish lists, automated Santa matching, email notifications, and an admin dashboard.
 
 ---
 
@@ -31,6 +31,8 @@ A private, self-hosted web app for managing a family or group Secret Santa gift 
 
 ```
 secret_santa_2.0/
+├── scripts/
+│   └── promote_to_prd.sh      # Copy the tested dev site to prd on the server
 ├── manconfig/
 │   └── infisical.php          # Infisical secret fetcher (shared config — lives outside web root)
 ├── sql/
@@ -182,7 +184,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         include fastcgi_params;
     }
@@ -253,6 +255,19 @@ deploy
 ```
 
 Shows the pending changes, asks whether to commit (and prompts for a message), shows a dry run of what will sync, and asks for confirmation before syncing.
+
+### Promote dev to production
+
+`deploy` only updates the dev site. Once a change is tested on dev, copy it to prd on the server:
+
+```bash
+scripts/promote_to_prd.sh            # shows a preview, then asks before copying
+scripts/promote_to_prd.sh --dry-run  # preview only
+```
+
+The script rsyncs the server's `dev/` folder to `prd/` (with `--delete`, so prd mirrors dev exactly). It never copies or deletes `secret_santa_env.conf`, so each environment keeps its own settings. If a release includes a database migration, run it on the prod database **before** promoting.
+
+Keep the local `www/secret_santa_2.0/prd/` folder empty — anything in it would be pushed by `deploy`.
 
 ### Notes
 
