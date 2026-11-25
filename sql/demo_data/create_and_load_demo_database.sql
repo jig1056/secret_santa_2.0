@@ -138,6 +138,7 @@ INSERT INTO `SS_CONFIG` (`CONFIG_KEY`, `CONFIG_VALUE`, `CONFIG_DESCRIPTION`, `UP
 ('MAIL_USERNAME',            'santa@example.com',           'SMTP login username.',                                                                     NOW()),
 ('MESSAGE_LOG_DISPLAY_COUNT','25',                          'How many recent entries to show in the Message Center send log.',                           NOW()),
 ('RESET_TOKEN_EXPIRY_MINS',  '60',                          'How long a password reset link is valid, in minutes.',                                     NOW()),
+('SETUP_LINK_EXPIRY_HOURS',  '168',                         'Default lifetime, in hours, of password links sent from the Message Center (168 = 7 days).', NOW()),
 ('ROLE_DESC_ADMIN',          'Full access to all admin tools, user management, messaging, and app settings.',                                        NULL, NOW()),
 ('ROLE_DESC_SECRET_SANTA',   'Participates in the Secret Santa gift exchange and can view their assigned giftee''s wish list once matches are revealed.', NULL, NOW()),
 ('ROLE_DESC_WISHLIST_GIFTER','Can view wish lists of assigned Wishlist Only users, mark items as purchased, add items, and email the list. Intended for parents or grandparents.', NULL, NOW()),
@@ -356,7 +357,8 @@ DROP TABLE IF EXISTS `SS_PASSWORD_RESETS`;
 CREATE TABLE `SS_PASSWORD_RESETS` (
   `RESET_ID`  int          NOT NULL AUTO_INCREMENT,
   `USER_ID`   varchar(20)  COLLATE utf8mb4_unicode_ci NOT NULL,
-  `TOKEN`     varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `TOKEN`     varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'SHA-256 hash of the link token',
+  `PURPOSE`   enum('RESET','SETUP') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'RESET',
   `EXPIRES_AT`datetime     NOT NULL,
   `USED_AT`   datetime     DEFAULT NULL,
   PRIMARY KEY (`RESET_ID`),

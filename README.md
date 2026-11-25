@@ -227,8 +227,9 @@ When composing messages in the Message Center, these placeholders are replaced p
 | `{YEAR}` | Current Christmas year |
 | `{GIFT_DEADLINE}` | Gift deadline from app config |
 | `{SANTA_MATCH_DATE}` | Match reveal date from app config |
-| `{PASSWORD_RESET_LINK}` | One-time password reset URL |
-| `{RESET_EXPIRY_MINS}` | Token expiry in minutes |
+| `{PASSWORD_RESET_LINK}` | One-time password link, unique per recipient (welcome or reset — chosen when sending) |
+| `{LINK_EXPIRY}` | How long that link is valid, e.g. "7 days" |
+| `{RESET_EXPIRY_MINS}` | Link expiry in minutes |
 | `{WEB_SITE_URL}` | App URL (from `APP_URL` env variable) |
 
 ---

@@ -1,9 +1,11 @@
 <?php
 // ============================================================
 // reset_password.php
-// User clicks the link from their email and sets a new password.
-// ============================================================ 
+// User clicks a one-time link (password reset or welcome/setup)
+// and sets a new password. Welcome links sign the user in after.
+// ============================================================
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/helpers.php';
 
@@ -22,8 +24,9 @@ $reset   = null;
 
 // -- Validate token --
 if ($token) {
+    // Only the SHA-256 hash of the token is stored
     $stmt = $pdo->prepare("
-        SELECT r.*, u.FIRST_NAME, u.LAST_NAME, u.EMAIL
+        SELECT r.RESET_ID, r.USER_ID, r.PURPOSE, r.EXPIRES_AT, u.FIRST_NAME, u.LAST_NAME, u.EMAIL
         FROM SS_PASSWORD_RESETS r
         JOIN SS_USERS u ON u.USER_ID = r.USER_ID
         WHERE r.TOKEN = ?
@@ -31,13 +34,15 @@ if ($token) {
           AND r.EXPIRES_AT > NOW()
           AND u.STATUS = 'ACTIVE'
     ");
-    $stmt->execute([$token]);
+    $stmt->execute([hash('sha256', $token)]);
     $reset = $stmt->fetch();
     $valid = (bool)$reset;
 }
 
+$isSetup = $reset && $reset['PURPOSE'] === 'SETUP';
+
 if (!$token || !$valid) {
-    $msg     = 'This password reset link is invalid or has expired. Please request a new one.';
+    $msg     = 'This password link is invalid or has expired. Please request a new one.';
     $msgType = 'error';
 }
 
@@ -63,8 +68,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valid) {
             ->execute([$hash, $reset['USER_ID']]);
 
         // Mark token as used
-        $pdo->prepare("UPDATE SS_PASSWORD_RESETS SET USED_AT = NOW() WHERE TOKEN = ?")
-            ->execute([$token]);
+        $pdo->prepare("UPDATE SS_PASSWORD_RESETS SET USED_AT = NOW() WHERE RESET_ID = ?")
+            ->execute([$reset['RESET_ID']]);
+
+        // Welcome links: sign the user straight in
+        if ($isSetup) {
+            $uStmt = $pdo->prepare("SELECT * FROM SS_USERS WHERE USER_ID = ? AND STATUS = 'ACTIVE'");
+            $uStmt->execute([$reset['USER_ID']]);
+            $user = $uStmt->fetch();
+            if ($user) {
+                loginUser($user, false);
+                redirect('/pages/home.php');
+            }
+        }
 
         $msg     = 'Your password has been reset successfully. You can now sign in.';
         $msgType = 'success';
@@ -90,6 +106,7 @@ $xmasYear = getConfig('XMAS_YEAR', date('Y'));
         .auth-links   { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 1.25rem; font-size: 0.85rem; }
         .auth-links a { color: var(--red); text-decoration: none; font-weight: 700; }
         .auth-links a:hover { text-decoration: underline; }
+        .link-expiry { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; }
         .match-msg  { font-size: 0.82rem; margin-top: 0.3rem; font-weight: 600; }
         .match-ok   { color: var(--green); }
         .match-fail { color: var(--red); }
@@ -98,9 +115,15 @@ $xmasYear = getConfig('XMAS_YEAR', date('Y'));
 <body>
 <canvas id="snowCanvas"></canvas>
 <div class="login-card">
+    <?php if ($isSetup && $valid): ?>
+    <div class="login-title"><span style="font-size:175%;vertical-align:middle;line-height:1;">🎅🏾</span> Welcome, <?= h($reset['FIRST_NAME']) ?>!</div>
+    <div class="login-sub">Choose a password to finish setting up your Secret Santa <?= h($xmasYear) ?> account.</div>
+    <?php else: ?>
     <div class="login-title"><span style="font-size:175%;vertical-align:middle;line-height:1;">🎅🏾</span> Reset Password</div>
+    <?php endif; ?>
 
-    <?php if ($reset && $valid): ?>
+    <?php if ($isSetup && $valid): ?>
+    <?php elseif ($reset && $valid): ?>
     <div class="login-sub">Hi <?= h($reset['FIRST_NAME']) ?>, set your new password below.</div>
     <?php else: ?>
     <div class="login-sub">Secret Santa <?= h($xmasYear) ?></div>
@@ -112,6 +135,12 @@ $xmasYear = getConfig('XMAS_YEAR', date('Y'));
 
     <?php if ($valid): ?>
     <form method="POST" action="">
+        <?php if ($isSetup): ?>
+        <div class="form-group">
+            <label for="account_email">Email</label>
+            <input type="email" id="account_email" value="<?= h($reset['EMAIL']) ?>" readonly autocomplete="username" style="color:var(--muted);">
+        </div>
+        <?php endif; ?>
         <div class="form-group">
             <label for="new_password">New Password</label>
             <input type="password" id="new_password" name="new_password"
@@ -128,8 +157,11 @@ $xmasYear = getConfig('XMAS_YEAR', date('Y'));
             <div id="matchMsg" class="match-msg" style="display:none;"></div>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">
-            Set New Password
+            <?= $isSetup ? 'Set Password and Sign In' : 'Set New Password' ?>
         </button>
+        <?php if ($isSetup): ?>
+        <div class="link-expiry">Link expires <?= h(date('M j, Y \a\t g:i a', strtotime($reset['EXPIRES_AT']))) ?></div>
+        <?php endif; ?>
     </form>
     <?php endif; ?>
 

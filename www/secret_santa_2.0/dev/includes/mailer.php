@@ -180,26 +180,55 @@ function wrapHtmlEmail(string $title, string $subtitle, string $bodyText, string
 }
 
 // ------------------------------------------------------------
+// createPasswordLink()
+// Creates a one-time password link for a user and returns the
+// full URL. Any earlier unused links for the user are removed,
+// so only the newest link works.
+//
+// $purpose: 'RESET' (forgot password) or 'SETUP' (welcome / first password)
+// Only a SHA-256 hash of the token is stored in the database.
+// ------------------------------------------------------------
+function createPasswordLink(PDO $pdo, string $userId, int $expiryMins, string $purpose = 'RESET'): string {
+    $purpose = $purpose === 'SETUP' ? 'SETUP' : 'RESET';
+
+    $pdo->prepare("DELETE FROM SS_PASSWORD_RESETS WHERE USER_ID = ? AND USED_AT IS NULL")
+        ->execute([$userId]);
+
+    $token   = bin2hex(random_bytes(32));
+    $expires = date('Y-m-d H:i:s', time() + ($expiryMins * 60));
+    $pdo->prepare("INSERT INTO SS_PASSWORD_RESETS (USER_ID, TOKEN, PURPOSE, EXPIRES_AT) VALUES (?, ?, ?, ?)")
+        ->execute([$userId, hash('sha256', $token), $purpose, $expires]);
+
+    return APP_URL . '/reset_password.php?token=' . $token;
+}
+
+// ------------------------------------------------------------
+// formatExpiry()
+// Human-readable link lifetime, e.g. "7 days", "72 hours", "120 minutes".
+// ------------------------------------------------------------
+function formatExpiry(int $mins): string {
+    if ($mins >= 1440 && $mins % 1440 === 0) {
+        $d = intdiv($mins, 1440);
+        return $d . ' day' . ($d !== 1 ? 's' : '');
+    }
+    if ($mins >= 60 && $mins % 60 === 0) {
+        $h = intdiv($mins, 60);
+        return $h . ' hour' . ($h !== 1 ? 's' : '');
+    }
+    return $mins . ' minute' . ($mins !== 1 ? 's' : '');
+}
+
+// ------------------------------------------------------------
 // sendPasswordReset()
-// Generates a reset token, stores it, finds the Password Reset
-// message template, substitutes placeholders, and emails the user.
+// Generates a reset link, finds the Password Reset message
+// template, substitutes placeholders, and emails the user.
 // Returns true on success or an error string on failure.
 // ------------------------------------------------------------
 function sendPasswordReset(array $user, PDO $pdo): bool|string {
     // Get expiry from config
     $expiryMins = (int) getConfig('RESET_TOKEN_EXPIRY_MINS', PASSWORD_RESET_EXPIRY_FALLBACK);
 
-    // Clear old tokens for this user
-    $pdo->prepare("DELETE FROM SS_PASSWORD_RESETS WHERE USER_ID = ?")
-        ->execute([$user['USER_ID']]);
-
-    // Generate token
-    $token   = bin2hex(random_bytes(32));
-    $expires = date('Y-m-d H:i:s', time() + ($expiryMins * 60));
-    $pdo->prepare("INSERT INTO SS_PASSWORD_RESETS (USER_ID, TOKEN, EXPIRES_AT) VALUES (?, ?, ?)")
-        ->execute([$user['USER_ID'], $token, $expires]);
-
-    $resetLink = APP_URL . '/reset_password.php?token=' . $token;
+    $resetLink = createPasswordLink($pdo, $user['USER_ID'], $expiryMins, 'RESET');
 
     // Load the Password Reset message template
     $stmt = $pdo->prepare("SELECT * FROM SS_MESSAGES WHERE MESSAGE_NAME = 'Password Reset' LIMIT 1");
@@ -210,8 +239,8 @@ function sendPasswordReset(array $user, PDO $pdo): bool|string {
 
     if ($template) {
         $plainBody = str_replace(
-            ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}'],
-            [$user['FIRST_NAME'], $user['LAST_NAME'], $xmasYear, $resetLink, $expiryMins, $expiryMins, getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD')],
+            ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}'],
+            [$user['FIRST_NAME'], $user['LAST_NAME'], $xmasYear, $resetLink, $expiryMins, $expiryMins, formatExpiry($expiryMins), getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD')],
             $template['MESSAGE_BODY']
         );
         $subject = $template['MESSAGE_NAME'] . ' - ' . getConfig('MAIL_SUBJECT', 'Secret Santa');

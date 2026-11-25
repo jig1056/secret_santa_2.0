@@ -158,6 +158,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $channel       = $_POST['channel']           ?? 'EMAIL';
         $targetType    = $_POST['target_type']        ?? 'all';
         $targetUserIds = (array)($_POST['target_users'] ?? []);
+        $linkPurpose   = ($_POST['link_purpose'] ?? 'SETUP') === 'RESET' ? 'RESET' : 'SETUP';
+        $linkExpiryHrs = (int)($_POST['link_expiry_hours'] ?? 0);
+        if ($linkExpiryHrs < 1 || $linkExpiryHrs > 720) {
+            $linkExpiryHrs = (int) getConfig('SETUP_LINK_EXPIRY_HOURS', '168');
+        }
 
         // Load template
         $tplStmt = $pdo->prepare("SELECT * FROM SS_MESSAGES WHERE MESSAGE_ID = ?");
@@ -231,11 +236,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $bulkMailer = createBulkMailer();
                 }
 
+                // Templates containing {PASSWORD_RESET_LINK} get a unique one-time link per recipient
+                $needsLink = str_contains($template['MESSAGE_BODY'], '{PASSWORD_RESET_LINK}');
+
                 foreach ($recipients as $recipient) {
-                    $expiryMins = (int) getConfig('RESET_TOKEN_EXPIRY_MINS', 30);
+                    if ($needsLink) {
+                        $expiryMins = $linkExpiryHrs * 60;
+                        $pwLink     = createPasswordLink($pdo, $recipient['USER_ID'], $expiryMins, $linkPurpose);
+                    } else {
+                        $expiryMins = (int) getConfig('RESET_TOKEN_EXPIRY_MINS', 30);
+                        $pwLink     = APP_URL . '/reset_password.php';
+                    }
                     $plainBody = str_replace(
-                        ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{WEB_SITE_URL}'],
-                        [$recipient['FIRST_NAME'], $recipient['LAST_NAME'], $xmasYear, getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD'), APP_URL . '/reset_password.php', $expiryMins, $expiryMins, APP_URL],
+                        ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{WEB_SITE_URL}'],
+                        [$recipient['FIRST_NAME'], $recipient['LAST_NAME'], $xmasYear, getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD'), $pwLink, $expiryMins, $expiryMins, formatExpiry($expiryMins), APP_URL],
                         $template['MESSAGE_BODY']
                     );
                     $toName = $recipient['FIRST_NAME'] . ' ' . $recipient['LAST_NAME'];
@@ -405,7 +419,7 @@ require_once __DIR__ . '/../includes/header.php';
             <label for="message_body">Message Body <span class="required">*</span></label>
             <textarea id="message_body" name="message_body" required rows="5"
                       placeholder="Use {FIRST_NAME}, {LAST_NAME}, {YEAR} as placeholders."><?= h($_POST['message_body'] ?? '') ?></textarea>
-            <div class="field-hint">Placeholders: <code>{FIRST_NAME}</code> <code>{LAST_NAME}</code> <code>{YEAR}</code> <code>{GIFT_DEADLINE}</code> <code>{SANTA_MATCH_DATE}</code> <code>{PASSWORD_RESET_LINK}</code> <code>{RESET_TOKEN_EXPIRY_MINS}</code> <code>{WEB_SITE_URL}</code></div>
+            <div class="field-hint">Placeholders: <code>{FIRST_NAME}</code> <code>{LAST_NAME}</code> <code>{YEAR}</code> <code>{GIFT_DEADLINE}</code> <code>{SANTA_MATCH_DATE}</code> <code>{PASSWORD_RESET_LINK}</code> <code>{LINK_EXPIRY}</code> <code>{RESET_TOKEN_EXPIRY_MINS}</code> <code>{WEB_SITE_URL}</code></div>
         </div>
         <div class="form-group">
             <label>Eligible Roles <span class="optional">(optional)</span></label>
@@ -461,7 +475,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="form-group">
             <label for="message_body">Message Body <span class="required">*</span></label>
             <textarea id="message_body" name="message_body" required rows="5"><?= h($editing['MESSAGE_BODY']) ?></textarea>
-            <div class="field-hint">Placeholders: <code>{FIRST_NAME}</code> <code>{LAST_NAME}</code> <code>{YEAR}</code> <code>{GIFT_DEADLINE}</code> <code>{SANTA_MATCH_DATE}</code> <code>{PASSWORD_RESET_LINK}</code> <code>{RESET_TOKEN_EXPIRY_MINS}</code> <code>{WEB_SITE_URL}</code></div>
+            <div class="field-hint">Placeholders: <code>{FIRST_NAME}</code> <code>{LAST_NAME}</code> <code>{YEAR}</code> <code>{GIFT_DEADLINE}</code> <code>{SANTA_MATCH_DATE}</code> <code>{PASSWORD_RESET_LINK}</code> <code>{LINK_EXPIRY}</code> <code>{RESET_TOKEN_EXPIRY_MINS}</code> <code>{WEB_SITE_URL}</code></div>
         </div>
         <div class="form-group">
             <label>Eligible Roles <span class="optional">(optional)</span></label>
@@ -508,6 +522,15 @@ document.addEventListener('DOMContentLoaded', function () {
 // Get this message's allowed roles for display in the send panel
 $editingAllowedRoles = $templateRolesMap[$editing['MESSAGE_ID']] ?? [];
 $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['ROLE_ID'] === 'all_roles'));
+
+// Password link options (only shown when the template uses {PASSWORD_RESET_LINK})
+$editingNeedsLink  = str_contains($editing['MESSAGE_BODY'], '{PASSWORD_RESET_LINK}');
+$linkExpiryDefault = (int) getConfig('SETUP_LINK_EXPIRY_HOURS', '168');
+$linkExpiryOptions = [2 => '2 hours', 24 => '24 hours', 72 => '72 hours', 168 => '7 days', 336 => '14 days'];
+if (!isset($linkExpiryOptions[$linkExpiryDefault])) {
+    $linkExpiryOptions[$linkExpiryDefault] = formatExpiry($linkExpiryDefault * 60);
+    ksort($linkExpiryOptions);
+}
 ?>
 <div class="card card-accent-red send-card" id="sendPanel" style="display:none;">
     <div class="card-title">📤 <em><?= h($editing['MESSAGE_NAME']) ?></em></div>
@@ -574,14 +597,51 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
             </div>
         </div>
 
+        <?php if ($editingNeedsLink): ?>
+        <!-- Password link options -->
+        <div class="pw-link-box">
+            <div class="pw-link-title">🔑 This message includes a password link</div>
+            <p class="pw-link-desc">Each recipient gets their own one-time link to set their password. Sending replaces any earlier unused link for that person.</p>
+            <div class="pw-link-row">
+                <div class="form-group">
+                    <label for="link_purpose">Link Type</label>
+                    <select id="link_purpose" name="link_purpose">
+                        <option value="SETUP">Welcome — set your password</option>
+                        <option value="RESET">Password reset</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="linkExpiry">Link Expires After</label>
+                    <select id="linkExpiry" name="link_expiry_hours" onchange="updateLinkExpiryPreview()">
+                        <?php foreach ($linkExpiryOptions as $hrs => $label): ?>
+                        <option value="<?= $hrs ?>"<?= $hrs === $linkExpiryDefault ? ' selected' : '' ?>><?= h($label) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="field-hint">Default comes from the <code>SETUP_LINK_EXPIRY_HOURS</code> config setting.</div>
+        </div>
+        <?php endif; ?>
+
         <!-- Preview -->
+        <?php
+        // Sentinels are swapped for HTML after escaping
+        $previewExpiryMins = $editingNeedsLink ? $linkExpiryDefault * 60 : (int) getConfig('RESET_TOKEN_EXPIRY_MINS', '30');
+        $previewHtml = nl2br(h(str_replace(
+            ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{WEB_SITE_URL}'],
+            ['Chanda', 'Williams', getConfig('XMAS_YEAR', date('Y')), getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD'), '%%PWLINK%%', $previewExpiryMins, $previewExpiryMins, '%%LINKEXPIRY%%', APP_URL],
+            $editing['MESSAGE_BODY']
+        )));
+        $previewHtml = str_replace(
+            ['%%PWLINK%%', '%%LINKEXPIRY%%'],
+            ['<span class="preview-link">' . h(APP_URL . '/reset_password.php?token=•••••••••') . '</span> <span class="preview-chip">unique per recipient</span>',
+             '<span class="js-link-expiry">' . h(formatExpiry($previewExpiryMins)) . '</span>'],
+            $previewHtml
+        );
+        ?>
         <div class="preview-box">
             <div class="preview-label">Preview <span class="preview-note">(shown with placeholder values)</span></div>
-            <div class="preview-body"><?= nl2br(h(str_replace(
-                ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{WEB_SITE_URL}'],
-                ['Chanda', 'Williams', getConfig('XMAS_YEAR', date('Y')), getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD'), APP_URL . '/reset_password.php', getConfig('RESET_TOKEN_EXPIRY_MINS', '30'), getConfig('RESET_TOKEN_EXPIRY_MINS', '30'), APP_URL],
-                $editing['MESSAGE_BODY']
-            ))) ?></div>
+            <div class="preview-body"><?= $previewHtml ?></div>
         </div>
 
         <div class="form-actions" style="margin-top:1rem;">
@@ -886,6 +946,15 @@ $editingHasAllRoles  = !empty(array_filter($editingAllowedRoles, fn($r) => $r['R
 .preview-label { font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.04em; }
 .preview-note  { font-weight:400; text-transform:none; font-style:italic; }
 .preview-body  { font-size:0.95rem; color:var(--text); line-height:1.6; }
+.preview-link  { color:var(--red); text-decoration:underline; word-break:break-all; }
+.preview-chip  { display:inline-block; font-size:0.75rem; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:0.05rem 0.55rem; color:var(--muted); }
+
+/* Password link options */
+.pw-link-box   { background:var(--inner); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:0; padding:0.8rem 1rem; margin-bottom:1rem; }
+.pw-link-title { font-weight:700; color:var(--text); font-size:0.95rem; }
+.pw-link-desc  { font-size:0.88rem; color:var(--text-mid); margin:0.3rem 0 0.6rem; }
+.pw-link-row   { display:flex; gap:1rem; flex-wrap:wrap; }
+.pw-link-row .form-group { margin-bottom:0.25rem; min-width:200px; }
 
 /* Back link */
 .back-link { display:inline-block; font-size:0.9rem; color:var(--red); text-decoration:none; font-weight:600; margin-bottom:0.6rem; }
@@ -1113,6 +1182,13 @@ function updateTargetUI() {
 }
 
 // ---- Send panel toggle ----
+function updateLinkExpiryPreview() {
+    const sel = document.getElementById('linkExpiry');
+    if (!sel) return;
+    const text = sel.options[sel.selectedIndex].text;
+    document.querySelectorAll('.js-link-expiry').forEach(function (el) { el.textContent = text; });
+}
+
 function confirmAndSend(btn) {
     // Count recipients for context in the status message
     const targetType = document.getElementById('target_type');
@@ -1125,7 +1201,14 @@ function confirmAndSend(btn) {
         recipientHint = count + (count === 1 ? ' user' : ' users');
     }
 
-    if (!confirm('Send this message to ' + recipientHint + ' now?')) return false;
+    let confirmText = 'Send this message to ' + recipientHint + ' now?';
+    const expirySel = document.getElementById('linkExpiry');
+    if (expirySel) {
+        const expiryText = expirySel.options[expirySel.selectedIndex].text;
+        confirmText += '\n\nEach recipient will get a new password link valid for ' + expiryText +
+                       '. Any older unused links for them will stop working.';
+    }
+    if (!confirm(confirmText)) return false;
 
     // Show the overlay
     const overlay = document.getElementById('sendingOverlay');
