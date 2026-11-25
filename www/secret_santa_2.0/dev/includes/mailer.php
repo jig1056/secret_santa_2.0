@@ -116,8 +116,22 @@ function wrapHtmlEmail(string $title, string $subtitle, string $bodyText, string
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Light mode only: stops Apple Mail / Outlook for Mac auto-darkening the colors -->
+  <meta name="color-scheme" content="light only"/>
+  <meta name="supported-color-schemes" content="light only"/>
+  <!-- Stop iOS Mail turning dates, phone numbers and addresses into links -->
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no"/>
   <!--[if mso]><style>body,table,td,p,a{font-family:Arial,sans-serif!important;}</style><![endif]-->
   <style type="text/css">
+    :root { color-scheme: light only; supported-color-schemes: light only; }
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
     @media (max-width:620px) {
       .inner-table  { width:100% !important; }
       .hdr-td       { padding:24px 20px 20px !important; }

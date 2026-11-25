@@ -1,8 +1,8 @@
 -- ============================================================
 -- Migration: per-recipient password links (welcome / reset)
 -- Date:      2026-11-24
--- Run on:    HLDEV  ( ) date: ________
---            HLPRD  ( ) date: ________
+-- Run on:    HLDEV  (x) date: 2026-11-24
+--            HLPRD  ( ) date: ________  (comes along when HLPRD is copied from HLDEV)
 --
 -- Run BEFORE deploying the matching PHP changes.
 --   mysql -u <user> -p HLDEV < 2026-11-24_password_link_purpose.sql
