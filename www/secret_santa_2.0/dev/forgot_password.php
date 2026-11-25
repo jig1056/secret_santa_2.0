@@ -58,9 +58,9 @@ $xmasYear = getConfig('XMAS_YEAR', date('Y'));
         .login-card { position: relative; z-index: 1; background: var(--card); border-radius: var(--radius); box-shadow: 0 4px 24px rgba(0,0,0,0.35); padding: 2rem; width: 100%; max-width: 400px; margin: 2rem auto; }
         .login-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--red); margin-bottom: 0.25rem; }
         .login-sub   { text-align: center; color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-        .back-link   { text-align: center; margin-top: 1rem; font-size: 0.85rem; }
-        .back-link a { color: var(--red); text-decoration: none; }
-        .back-link a:hover { text-decoration: underline; }
+        .auth-links   { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 1.25rem; font-size: 0.85rem; }
+        .auth-links a { color: var(--red); text-decoration: none; font-weight: 700; }
+        .auth-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -86,7 +86,7 @@ $xmasYear = getConfig('XMAS_YEAR', date('Y'));
     </form>
     <?php endif; ?>
 
-    <div class="back-link">
+    <div class="auth-links">
         <a href="<?= APP_URL ?>/index.php">← Back to Sign In</a>
     </div>
 </div>
