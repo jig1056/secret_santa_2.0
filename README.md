@@ -89,16 +89,16 @@ This app pulls all secrets (DB credentials, Gmail password, Twilio keys) from a 
 
 | Key | Description |
 |---|---|
-| `HLDEV_MYSQL_DB_USER` | MySQL user for the dev database |
-| `HLDEV_MYSQL_DB_PWD` | MySQL password for the dev database |
-| `HLPRD_MYSQL_DB_USER` | MySQL user for the prod database |
-| `HLPRD_MYSQL_DB_PWD` | MySQL password for the prod database |
+| `HLDEV_MYSQL_DB_USER` | MySQL user for this environment's database |
+| `HLDEV_MYSQL_DB_PWD` | MySQL password for this environment's database |
 | `SS_GMAIL_MAILER_PASSWORD` | Gmail App Password for sending email |
 | `SS_TWILIO_ACCOUNT_SID` | Twilio Account SID (optional, for SMS) |
 | `SS_TWILIO_AUTH_TOKEN` | Twilio Auth Token (optional, for SMS) |
 | `SS_TWILIO_FROM_NUMBER` | Twilio From Number (optional, for SMS) |
 
-2. Create a Machine Identity with Universal Auth and note the **Client ID** and **Client Secret**.
+   Add the same keys to both the `dev` and `prod` Infisical environments, each with that environment's values. The app picks the environment from `APP_ENV`: `dev` → `dev`, `prd` → `prod`. To use a different slug, set `INFISICAL_ENV=<slug>` in `secret_santa_env.conf`.
+
+2. Create a Machine Identity with Universal Auth (give it read access to both environments) and note the **Client ID** and **Client Secret**.
 
 3. Create the Infisical env file at `/config/manconfig/.env_infisical` (outside the web root):
 
@@ -110,6 +110,8 @@ INFISICAL_PROJECT_ID=your-project-id
 INFISICAL_ENVIRONMENT=dev
 INFISICAL_SECRET_PATH=/
 ```
+
+> `INFISICAL_ENVIRONMENT` is only the default. Secret Santa overrides it per site based on `APP_ENV` (see above).
 
 > The `manconfig/infisical.php` helper reads this file and fetches secrets on each session. It is deployed to `/config/manconfig/` on the server so it can be shared across multiple apps.
 

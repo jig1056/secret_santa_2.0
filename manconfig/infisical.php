@@ -7,6 +7,13 @@
 // USAGE:
 //   require_once '/config/manconfig/infisical.php';
 //   $password = infisical_get('HLDEV_MYSQL_DB_PWD');
+//
+// ENVIRONMENT:
+//   Defaults to INFISICAL_ENVIRONMENT from .env_infisical. An app can
+//   pick a different Infisical environment slug (e.g. 'prod') by calling
+//   infisical_set_environment('prod') BEFORE its first infisical_get*().
+//   The session cache remembers which environment it came from, so
+//   secrets from one environment are never served for another.
 // ============================================================
 
 // ------------------------------------------------------------
@@ -35,6 +42,32 @@ define('INFISICAL_SECRET_PATH',   getenv('INFISICAL_SECRET_PATH'));
 // ------------------------------------------------------------
 $_infisical_cache = [];
 $_infisical_token = null;
+$_infisical_environment = INFISICAL_ENVIRONMENT;
+
+// ------------------------------------------------------------
+// infisical_set_environment($slug)
+// Choose the Infisical environment slug (e.g. 'dev', 'prod') for
+// this request. Call before the first infisical_get*().
+// ------------------------------------------------------------
+function infisical_set_environment(string $slug): void {
+    global $_infisical_environment, $_infisical_cache;
+    $slug = trim($slug);
+    if ($slug === '' || $slug === $_infisical_environment) return;
+    $_infisical_environment = $slug;
+    $_infisical_cache = [];
+}
+
+// ------------------------------------------------------------
+// Internal: drop the session cache if it belongs to a different
+// environment (or predates environment tracking).
+// ------------------------------------------------------------
+function _infisical_check_session_env(): void {
+    global $_infisical_environment;
+    if (isset($_SESSION['_infisical'])
+        && ($_SESSION['_infisical_env'] ?? null) !== $_infisical_environment) {
+        unset($_SESSION['_infisical'], $_SESSION['_infisical_env']);
+    }
+}
 
 // ------------------------------------------------------------
 // infisical_get($secretName, $default = null)
@@ -43,6 +76,7 @@ $_infisical_token = null;
 // ------------------------------------------------------------
 function infisical_get(string $secretName, ?string $default = null): ?string {
     global $_infisical_cache;
+    _infisical_check_session_env();
 
     // 1. In-memory cache (within this request)
     if (array_key_exists($secretName, $_infisical_cache)) {
@@ -74,6 +108,7 @@ function infisical_get(string $secretName, ?string $default = null): ?string {
 // ------------------------------------------------------------
 function infisical_get_many(array $secretNames): array {
     global $_infisical_cache;
+    _infisical_check_session_env();
 
     // Check if all requested secrets are already in session
     $allCached = true;
@@ -104,7 +139,7 @@ function infisical_get_many(array $secretNames): array {
 // Called once per session (on first request that needs secrets)
 // ------------------------------------------------------------
 function _infisical_refresh_session(): void {
-    global $_infisical_token;
+    global $_infisical_token, $_infisical_environment;
 
     if (!$_infisical_token) {
         $_infisical_token = _infisical_authenticate();
@@ -113,7 +148,7 @@ function _infisical_refresh_session(): void {
     // Fetch all secrets from the project/environment in one API call
     $url = INFISICAL_HOST . '/api/v3/secrets/raw'
          . '?workspaceId=' . urlencode(INFISICAL_PROJECT_ID)
-         . '&environment=' . urlencode(INFISICAL_ENVIRONMENT)
+         . '&environment=' . urlencode($_infisical_environment)
          . '&secretPath='  . urlencode(INFISICAL_SECRET_PATH);
 
     $response = _infisical_request('GET', $url, null, $_infisical_token);
@@ -124,7 +159,8 @@ function _infisical_refresh_session(): void {
     }
 
     // Store in session — server-side only, never sent to browser
-    $_SESSION['_infisical'] = $secrets;
+    $_SESSION['_infisical']     = $secrets;
+    $_SESSION['_infisical_env'] = $_infisical_environment;
 }
 
 // ------------------------------------------------------------

@@ -46,11 +46,16 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Infisical environment slug follows APP_ENV (dev -> 'dev', prd -> 'prod').
+// Optional override: INFISICAL_ENV=<slug> in secret_santa_env.conf.
+$infisicalEnv = $envSettings['INFISICAL_ENV'] ?? ($appEnv === 'prd' ? 'prod' : 'dev');
+infisical_set_environment($infisicalEnv);
+
+// The same key names exist in both Infisical environments; the
+// environment slug decides which values come back.
 $secrets = infisical_get_many([
     'HLDEV_MYSQL_DB_USER',
     'HLDEV_MYSQL_DB_PWD',
-    'HLPRD_MYSQL_DB_USER',
-    'HLPRD_MYSQL_DB_PWD',
     'SS_GMAIL_MAILER_PASSWORD',
     'SS_TWILIO_ACCOUNT_SID',
     'SS_TWILIO_AUTH_TOKEN',
@@ -60,23 +65,23 @@ $secrets = infisical_get_many([
 // ------------------------------------------------------------
 // 3. DATABASE CREDENTIALS PER ENVIRONMENT
 // ------------------------------------------------------------
-// DB credentials key prefix matches APP_ENV (dev -> HLDEV_, prd -> HLPRD_)
-$secretPrefix = strtoupper($appEnv === 'prd' ? 'HLPRD' : 'HLDEV');
+// DB credentials always use the HLDEV_ key names; the Infisical
+// environment (dev / prod) supplies the right values.
 
 $dbConfigs = [
     'dev' => [
         'host'   => $envSettings['DB_HOST'] ?? '',
         'port'   => $envSettings['DB_PORT'] ?? '3307',
         'dbname' => $envSettings['DB_NAME'] ?? 'HLDEV',
-        'user'   => $secrets[$secretPrefix . '_MYSQL_DB_USER'] ?? '',
-        'pass'   => $secrets[$secretPrefix . '_MYSQL_DB_PWD']  ?? '',
+        'user'   => $secrets['HLDEV_MYSQL_DB_USER'] ?? '',
+        'pass'   => $secrets['HLDEV_MYSQL_DB_PWD'] ?? '',
     ],
     'prd' => [
         'host'   => $envSettings['DB_HOST'] ?? '',
         'port'   => $envSettings['DB_PORT'] ?? '3307',
         'dbname' => $envSettings['DB_NAME'] ?? 'HLPRD',
-        'user'   => $secrets[$secretPrefix . '_MYSQL_DB_USER'] ?? '',
-        'pass'   => $secrets[$secretPrefix . '_MYSQL_DB_PWD']  ?? '',
+        'user'   => $secrets['HLDEV_MYSQL_DB_USER'] ?? '',
+        'pass'   => $secrets['HLDEV_MYSQL_DB_PWD'] ?? '',
     ],
 ];
 
@@ -133,4 +138,4 @@ if (IS_DEV) {
 }
 
 // Clean up -- don't leave credentials floating in scope
-unset($envRaw, $envSettings, $appEnv, $dbConfigs, $db, $envFilePath, $key, $val, $line, $secrets);
+unset($envRaw, $envSettings, $appEnv, $dbConfigs, $db, $envFilePath, $key, $val, $line, $secrets, $infisicalEnv);
