@@ -360,7 +360,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="empty-icon">🎁</div>
         <p><?= h($wishlistUser['FIRST_NAME']) ?> hasn't added any gifts to <?= pronoun($wishlistUser['SEX'] ?? null, 'possessive') ?> wishlist as yet.</p>
         <?php if ($canEditWishlist): ?>
-        <p class="mt-1">You can add something for <?= pronoun($wishlistUser['SEX'] ?? null, 'object') ?> using the button above!</p>
+        <p class="mt-1">You can add items to <?= pronoun($wishlistUser['SEX'] ?? null, 'possessive') ?> wishlist by clicking the <strong>+ Add Gift</strong> button above.</p>
         <?php endif; ?>
     </div>
     <?php else: ?>
