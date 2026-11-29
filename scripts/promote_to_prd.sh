@@ -20,6 +20,9 @@
 # ============================================================
 set -euo pipefail
 
+# Work from the project root (the folder above scripts/), wherever it's run from
+cd "$(dirname "$0")/.."
+
 CONFIG=".rsync-config.json"
 BASE="/home/mark/DockerStack/nginxwebsrv/config/www/secret_santa_2.0"
 SRC="$BASE/dev/"

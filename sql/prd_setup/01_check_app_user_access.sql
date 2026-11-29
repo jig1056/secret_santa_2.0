@@ -16,10 +16,10 @@ SELECT SCHEMA_NAME, DEFAULT_CHARACTER_SET_NAME, DEFAULT_COLLATION_NAME
 -- ALTER DATABASE HLPRD CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- 2. Which hosts the app user exists for
-SELECT User, Host FROM mysql.user WHERE User = '<APP_USER>';
+SELECT User, Host FROM mysql.user WHERE User = 'zoe';
 
 -- 3. What it can do — look for a line mentioning `HLPRD`.* (or *.*)
-SHOW GRANTS FOR '<APP_USER>'@'%';
+SHOW GRANTS FOR 'zoe'@'%';
 
 -- 4. Only if step 3 shows no HLPRD access: the app needs read/write on data only.
--- GRANT SELECT, INSERT, UPDATE, DELETE ON HLPRD.* TO '<APP_USER>'@'%';
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON HLPRD.* TO 'zoe'@'%';
