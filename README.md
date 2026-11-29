@@ -199,6 +199,8 @@ Test and reload nginx, then confirm the lockdown — this should print `403`:
 curl -s -o /dev/null -w "%{http_code}\n" https://your-dev-domain.com/secret_santa_env.conf
 ```
 
+If the same web server also has a default/catch-all site whose root contains this app's folder, block the app's path there too (e.g. `location ^~ /secret_santa_2.0/ { return 404; }`), or requests for other host names can reach the files without the lockdown.
+
 If you use Apache instead, deny the same paths (`secret_santa_env.conf`, `vendor/`, `includes/`, dot-files) with `<FilesMatch>` / `<DirectoryMatch>` rules.
 
 ### 6. First login
