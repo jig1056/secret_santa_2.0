@@ -10,21 +10,15 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/helpers.php';
 requireAdmin();
 
-$tables = [
-    'SS_CONFIG',
-    'SS_GIFTS',
-    'SS_MATCHES',
-    'SS_MESSAGE_LOG',
-    'SS_MESSAGE_ROLES',
-    'SS_MESSAGES',
-    'SS_PASSWORD_RESETS',
-    'SS_REMEMBER_TOKENS',
-    'SS_ROLES',
-    'SS_USER_PREFS',
-    'SS_USER_ROLES',
-    'SS_USERS',
-    'SS_WISHLIST_ACCESS',
-];
+// Every SS_ table in this environment's database, found at run time so
+// new tables are backed up without editing this file.
+$tables = getDB()
+    ->query("SELECT TABLE_NAME FROM information_schema.TABLES
+              WHERE TABLE_SCHEMA = DATABASE()
+                AND TABLE_TYPE = 'BASE TABLE'
+                AND TABLE_NAME LIKE 'SS\\_%'
+              ORDER BY TABLE_NAME")
+    ->fetchAll(PDO::FETCH_COLUMN);
 
 // ============================================================
 // DOWNLOAD handler — generate SQL and stream to browser
@@ -81,10 +75,9 @@ if (isset($_GET['download'])) {
             }
 
             // Write in batches of 100 rows for readability / safety
-            $batches = array_chunk($valueLines, 100);
-            foreach ($batches as $i => $batch) {
+            foreach (array_chunk($valueLines, 100) as $i => $batch) {
                 if ($i > 0) {
-                    $sql .= ";\nINSERT INTO `{$table}` ({$colList}) VALUES\n";
+                    $sql .= "INSERT INTO `{$table}` ({$colList}) VALUES\n";
                 }
                 $sql .= implode(",\n", $batch) . ";\n";
             }
