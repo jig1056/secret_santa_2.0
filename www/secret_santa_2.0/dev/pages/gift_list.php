@@ -211,6 +211,14 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="empty-state">
         <div class="empty-icon">🎁</div>
         <p>Your list is empty! Click <strong>+ Add Gift</strong> to get started.</p>
+        <?php
+        // Second line: same text as the home page (config key MSG_HOME_EMPTY_WISHLIST).
+        // {WHO} becomes "your family" (wish-list-only users) or "your Secret Santa".
+        $emptyMsg = getConfig('MSG_HOME_EMPTY_WISHLIST',
+            "You haven't added any gifts yet. Let {WHO} know what you want!");
+        $who = hasRole('wishlist_only') ? 'your family' : 'your Secret Santa';
+        ?>
+        <p class="mt-1"><?= nl2br(h(str_replace('{WHO}', $who, $emptyMsg))) ?></p>
     </div>
     <?php else: ?>
 
