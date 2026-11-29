@@ -7,7 +7,7 @@
 -- Values are kept — only the names change.
 --
 -- Date:      2026-11-29
--- Run on:    HLDEV  ( ) date:
+-- Run on:    HLDEV  (x) date: 2026-11-29
 --            HLPRD  ( ) date:
 --
 -- Run right BEFORE deploying (dev) / promoting (prd) the matching PHP
@@ -15,7 +15,7 @@
 -- ============================================================
 
 -- Change `HLDEV` to `HLPRD` when running on production
-USE HLDEV;
+USE HLPRD;
 SET SQL_SAFE_UPDATES = 0;
 
 -- 0. Rename the config keys (values and descriptions are kept)
