@@ -233,8 +233,8 @@ When composing messages in the Message Center, these placeholders are replaced p
 | `{FIRST_NAME}` | Recipient's first name |
 | `{LAST_NAME}` | Recipient's last name |
 | `{YEAR}` | Current Christmas year |
-| `{GIFT_DEADLINE}` | Gift deadline from app config |
-| `{SANTA_MATCH_DATE}` | Match reveal date from app config |
+| `{DATE_GIFT_DEADLINE}` | Gift deadline from app config |
+| `{DATE_SANTA_MATCH}` | Match reveal date from app config |
 | `{PASSWORD_RESET_LINK}` | One-time password link, unique per recipient (welcome or reset — chosen when sending) |
 | `{LINK_EXPIRY}` | How long that link is valid, e.g. "7 days" |
 | `{RESET_EXPIRY_MINS}` | Link expiry in minutes |

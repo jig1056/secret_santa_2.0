@@ -253,8 +253,8 @@ function sendPasswordReset(array $user, PDO $pdo): bool|string {
 
     if ($template) {
         $plainBody = str_replace(
-            ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}'],
-            [$user['FIRST_NAME'], $user['LAST_NAME'], $xmasYear, $resetLink, $expiryMins, $expiryMins, formatExpiry($expiryMins), getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD')],
+            ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{DATE_GIFT_DEADLINE}', '{DATE_SANTA_MATCH}'],
+            [$user['FIRST_NAME'], $user['LAST_NAME'], $xmasYear, $resetLink, $expiryMins, $expiryMins, formatExpiry($expiryMins), getConfig('DATE_GIFT_DEADLINE', 'TBD'), getConfig('DATE_SANTA_MATCH', 'TBD')],
             $template['MESSAGE_BODY']
         );
         $subject = $template['MESSAGE_NAME'] . ' - ' . getConfig('MAIL_SUBJECT', 'Secret Santa');

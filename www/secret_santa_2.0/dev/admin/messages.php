@@ -248,8 +248,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $pwLink     = APP_URL . '/reset_password.php';
                     }
                     $plainBody = str_replace(
-                        ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{WEB_SITE_URL}'],
-                        [$recipient['FIRST_NAME'], $recipient['LAST_NAME'], $xmasYear, getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD'), $pwLink, $expiryMins, $expiryMins, formatExpiry($expiryMins), APP_URL],
+                        ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{DATE_GIFT_DEADLINE}', '{DATE_SANTA_MATCH}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{WEB_SITE_URL}'],
+                        [$recipient['FIRST_NAME'], $recipient['LAST_NAME'], $xmasYear, getConfig('DATE_GIFT_DEADLINE', 'TBD'), getConfig('DATE_SANTA_MATCH', 'TBD'), $pwLink, $expiryMins, $expiryMins, formatExpiry($expiryMins), APP_URL],
                         $template['MESSAGE_BODY']
                     );
                     $toName = $recipient['FIRST_NAME'] . ' ' . $recipient['LAST_NAME'];
@@ -419,7 +419,7 @@ require_once __DIR__ . '/../includes/header.php';
             <label for="message_body">Message Body <span class="required">*</span></label>
             <textarea id="message_body" name="message_body" required rows="5"
                       placeholder="Use {FIRST_NAME}, {LAST_NAME}, {YEAR} as placeholders."><?= h($_POST['message_body'] ?? '') ?></textarea>
-            <div class="field-hint">Placeholders: <code>{FIRST_NAME}</code> <code>{LAST_NAME}</code> <code>{YEAR}</code> <code>{GIFT_DEADLINE}</code> <code>{SANTA_MATCH_DATE}</code> <code>{PASSWORD_RESET_LINK}</code> <code>{LINK_EXPIRY}</code> <code>{RESET_TOKEN_EXPIRY_MINS}</code> <code>{WEB_SITE_URL}</code></div>
+            <div class="field-hint">Placeholders: <code>{FIRST_NAME}</code> <code>{LAST_NAME}</code> <code>{YEAR}</code> <code>{DATE_GIFT_DEADLINE}</code> <code>{DATE_SANTA_MATCH}</code> <code>{PASSWORD_RESET_LINK}</code> <code>{LINK_EXPIRY}</code> <code>{RESET_TOKEN_EXPIRY_MINS}</code> <code>{WEB_SITE_URL}</code></div>
         </div>
         <div class="form-group">
             <label>Eligible Roles <span class="optional">(optional)</span></label>
@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="form-group">
             <label for="message_body">Message Body <span class="required">*</span></label>
             <textarea id="message_body" name="message_body" required rows="5"><?= h($editing['MESSAGE_BODY']) ?></textarea>
-            <div class="field-hint">Placeholders: <code>{FIRST_NAME}</code> <code>{LAST_NAME}</code> <code>{YEAR}</code> <code>{GIFT_DEADLINE}</code> <code>{SANTA_MATCH_DATE}</code> <code>{PASSWORD_RESET_LINK}</code> <code>{LINK_EXPIRY}</code> <code>{RESET_TOKEN_EXPIRY_MINS}</code> <code>{WEB_SITE_URL}</code></div>
+            <div class="field-hint">Placeholders: <code>{FIRST_NAME}</code> <code>{LAST_NAME}</code> <code>{YEAR}</code> <code>{DATE_GIFT_DEADLINE}</code> <code>{DATE_SANTA_MATCH}</code> <code>{PASSWORD_RESET_LINK}</code> <code>{LINK_EXPIRY}</code> <code>{RESET_TOKEN_EXPIRY_MINS}</code> <code>{WEB_SITE_URL}</code></div>
         </div>
         <div class="form-group">
             <label>Eligible Roles <span class="optional">(optional)</span></label>
@@ -628,8 +628,8 @@ if (!isset($linkExpiryOptions[$linkExpiryDefault])) {
         // Sentinels are swapped for HTML after escaping
         $previewExpiryMins = $editingNeedsLink ? $linkExpiryDefault * 60 : (int) getConfig('RESET_TOKEN_EXPIRY_MINS', '30');
         $previewHtml = nl2br(h(str_replace(
-            ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{GIFT_DEADLINE}', '{SANTA_MATCH_DATE}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{WEB_SITE_URL}'],
-            ['Chanda', 'Williams', getConfig('XMAS_YEAR', date('Y')), getConfig('GIFT_DEADLINE', 'TBD'), getConfig('SANTA_MATCH_DATE', 'TBD'), '%%PWLINK%%', $previewExpiryMins, $previewExpiryMins, '%%LINKEXPIRY%%', APP_URL],
+            ['{FIRST_NAME}', '{LAST_NAME}', '{YEAR}', '{DATE_GIFT_DEADLINE}', '{DATE_SANTA_MATCH}', '{PASSWORD_RESET_LINK}', '{RESET_EXPIRY_MINS}', '{RESET_TOKEN_EXPIRY_MINS}', '{LINK_EXPIRY}', '{WEB_SITE_URL}'],
+            ['Chanda', 'Williams', getConfig('XMAS_YEAR', date('Y')), getConfig('DATE_GIFT_DEADLINE', 'TBD'), getConfig('DATE_SANTA_MATCH', 'TBD'), '%%PWLINK%%', $previewExpiryMins, $previewExpiryMins, '%%LINKEXPIRY%%', APP_URL],
             $editing['MESSAGE_BODY']
         )));
         $previewHtml = str_replace(

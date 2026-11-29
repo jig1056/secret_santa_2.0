@@ -124,7 +124,7 @@ INSERT INTO `SS_CONFIG` (`CONFIG_KEY`, `CONFIG_VALUE`, `CONFIG_DESCRIPTION`, `UP
 ('APP_VERSION',              '2.7',                         'Current application version number.',                                                      NOW()),
 ('DEBUG_FLAG',               'false',                       'Set to "true" to enable debug output (dev only). Set to "false" in production.',            NOW()),
 ('EMAIL_FROM',               'santa@example.com',           'The "from" email address used when sending messages to users.',                             NOW()),
-('GIFT_DEADLINE',            'Friday, December 12th',       'Gift purchase deadline. Used in message templates as {GIFT_DEADLINE}.',                     NOW()),
+('DATE_GIFT_DEADLINE',            'Friday, December 12th',       'Gift purchase deadline. Used in message templates as {DATE_GIFT_DEADLINE}.',                     NOW()),
 ('HOME_MSG_SECRET_SANTA',    'Spread some holiday cheer!',  'Message shown on the home page for Secret Santa participants.',                             NOW()),
 ('HOME_MSG_WISHLIST_GIFTER', 'View and manage the wish lists of your loved ones!', 'Message shown for Wishlist Gifter role on home page.',              NOW()),
 ('HOME_MSG_WISHLIST_ONLY',   'Add your wish list items so your family knows what to get you!', 'Message shown for Wishlist Only role on home page.',   NOW()),
@@ -143,7 +143,7 @@ INSERT INTO `SS_CONFIG` (`CONFIG_KEY`, `CONFIG_VALUE`, `CONFIG_DESCRIPTION`, `UP
 ('ROLE_DESC_SECRET_SANTA',   'Participates in the Secret Santa gift exchange and can view their assigned giftee''s wish list once matches are revealed.', NULL, NOW()),
 ('ROLE_DESC_WISHLIST_GIFTER','Can view wish lists of assigned Wishlist Only users, mark items as purchased, add items, and email the list. Intended for parents or grandparents.', NULL, NOW()),
 ('ROLE_DESC_WISHLIST_ONLY',  'Can build and manage their own wish list but is not included in the Secret Santa draw. Intended for kids or younger family members.', NULL, NOW()),
-('SANTA_MATCH_DATE',         'November 15, 2026',           'Date Secret Santa assignments will be revealed. Used in templates as {SANTA_MATCH_DATE}.', NOW()),
+('DATE_SANTA_MATCH',         'November 15, 2026',           'Date Secret Santa assignments will be revealed. Used in templates as {DATE_SANTA_MATCH}.', NOW()),
 ('SITE_NAME',                'Secret Santa',                'The name of the site shown in the header and emails.',                                     NOW()),
 ('SITE_URL',                 'https://secretsanta.example.com', 'Site URL used in email messages.',                                                    NOW()),
 ('SMS_ENABLED',              'false',                       'Set to "true" to allow SMS messages. Set to "false" to disable.',                          NOW()),
@@ -167,10 +167,10 @@ CREATE TABLE `SS_MESSAGES` (
 INSERT INTO `SS_MESSAGES` (`MESSAGE_ID`, `MESSAGE_NAME`, `MESSAGE_BODY`, `IS_INTERNAL`, `CREATED_AT`, `UPDATED_AT`) VALUES
 ('password_reset',          'Password Reset',          'Hi {FIRST_NAME},\r\n\r\nA password reset was requested for your Secret Santa {YEAR} account.\r\n\r\nClick the link below to set a new password. This link will expire in {RESET_TOKEN_EXPIRY_MINS} minutes.\r\n\r\n{PASSWORD_RESET_LINK}\r\n\r\nIf you did not request this, you can ignore this email.\r\n\r\n— Chief Elf', 1, NOW(), NOW()),
 ('ss_welcome_message',      'Welcome Message',         'Hi {FIRST_NAME}, welcome to Secret Santa {YEAR}!\r\n\r\nLog in to add your wish list and get ready for the holiday fun.\r\n\r\n{WEB_SITE_URL}', 0, NOW(), NOW()),
-('ss_gift_reminder',        'Gift Reminder',           'Hi {FIRST_NAME},\r\n\r\nJust a reminder to add some gifts to your wish list before {GIFT_DEADLINE} so your Secret Santa knows what to get you!\r\n\r\nLog in and add your ideas:\r\n\r\n{WEB_SITE_URL}', 0, NOW(), NOW()),
-('ss_santa_pairs_announced','Matches Announced',       'Hi {FIRST_NAME}, the Secret Santa matches are in!\r\n\r\nLog in to find out who you are gifting this year. Matching took place on {SANTA_MATCH_DATE}.\r\n\r\n{WEB_SITE_URL}', 0, NOW(), NOW()),
+('ss_gift_reminder',        'Gift Reminder',           'Hi {FIRST_NAME},\r\n\r\nJust a reminder to add some gifts to your wish list before {DATE_GIFT_DEADLINE} so your Secret Santa knows what to get you!\r\n\r\nLog in and add your ideas:\r\n\r\n{WEB_SITE_URL}', 0, NOW(), NOW()),
+('ss_santa_pairs_announced','Matches Announced',       'Hi {FIRST_NAME}, the Secret Santa matches are in!\r\n\r\nLog in to find out who you are gifting this year. Matching took place on {DATE_SANTA_MATCH}.\r\n\r\n{WEB_SITE_URL}', 0, NOW(), NOW()),
 ('wl_email_header',         'Wishlist Email Header',   'Here is {FIRST_NAME}''s {YEAR} wish list. Items marked as purchased show who has already claimed them — please coordinate with other gifters to avoid duplicates!', 1, NOW(), NOW()),
-('wl_wish_giver_msg',       'Wishlist Gifter Reminder','Hi {FIRST_NAME},\r\n\r\nDon''t forget to check the wish list and pick up a gift before {GIFT_DEADLINE}!\r\n\r\n{WEB_SITE_URL}', 0, NOW(), NOW());
+('wl_wish_giver_msg',       'Wishlist Gifter Reminder','Hi {FIRST_NAME},\r\n\r\nDon''t forget to check the wish list and pick up a gift before {DATE_GIFT_DEADLINE}!\r\n\r\n{WEB_SITE_URL}', 0, NOW(), NOW());
 
 
 -- ============================================================
