@@ -77,7 +77,7 @@ require_once __DIR__ . '/../includes/header.php';
     <?php if (hasRole('admin') || hasRole('secret_santa')): ?>
     <!-- Secret Santa match card -->
     <div class="dash-card">
-        <div class="dash-card-label">✦ Your Secret Match</div>
+        <div class="dash-card-label">✦ Your Secret Santa Match</div>
         <div class="dash-card-title">🤫 Your Secret Santa Match</div>
         <p class="dash-card-desc">
             <?php
