@@ -8,14 +8,14 @@
 --
 -- Date:      2026-11-29
 -- Run on:    HLDEV  (x) date: 2026-11-29
---            HLPRD  ( ) date:
+--            HLPRD  (x) date: 2026-11-29
 --
 -- Run right BEFORE deploying (dev) / promoting (prd) the matching PHP
 -- change. Safe to run more than once.
 -- ============================================================
 
 -- Change `HLDEV` to `HLPRD` when running on production
-USE HLPRD;
+USE HLDEV;
 SET SQL_SAFE_UPDATES = 0;
 
 -- 0. Rename the config keys (values and descriptions are kept)
