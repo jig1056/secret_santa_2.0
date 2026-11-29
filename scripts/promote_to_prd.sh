@@ -5,7 +5,8 @@
 # Run from the project root (reads .rsync-config.json for user/host):
 #   scripts/promote_to_prd.sh          # preview, then ask before copying
 #   scripts/promote_to_prd.sh --dry-run  # preview only
-#   scripts/promote_to_prd.sh --verbose  # also list every vendor/ file
+#   scripts/promote_to_prd.sh --verbose  # always list every vendor/ file
+#     (normally vendor/ is only collapsed to a count when > 50 files change)
 #
 # What it does:
 #   rsync dev/ -> prd/ on the server (server-to-server, nothing is
@@ -56,7 +57,8 @@ done
 
 # Files that must never reach prd (or be deleted from it).
 # Single-quoted so the globs reach the remote rsync unexpanded.
-REMOTE_CMD="rsync -rlt --delete --itemize-changes \
+# -O: ignore folder timestamps (deploy touches them; they are not real changes)
+REMOTE_CMD="rsync -rltO --delete --itemize-changes \
  --exclude='secret_santa_env.conf' \
  --exclude='test_config.php' \
  --exclude='genpwd.php' \
@@ -85,12 +87,15 @@ if [[ -z "$CHANGES" ]]; then
     exit 0
 fi
 VENDOR_COUNT="$(grep -c ' vendor/' <<<"$CHANGES" || true)"
-if $VERBOSE; then
+if $VERBOSE || [[ "$VENDOR_COUNT" -le 50 ]]; then
     echo "$CHANGES"
 else
     grep -v ' vendor/' <<<"$CHANGES" || true
-    [[ "$VENDOR_COUNT" -gt 0 ]] && echo "... plus $VENDOR_COUNT change(s) under vendor/ (libraries) — use --verbose to list them"
+    echo "... plus $VENDOR_COUNT change(s) under vendor/ (libraries) — use --verbose to list them"
 fi
+echo
+echo "Key: >f+++++++ = new file   >f.st.... = changed file (size/time)   >f..t.... = same size, newer time"
+echo "     cd+++++++ = new folder  *deleting = removed from prd (no longer in dev)"
 echo
 DELETES="$(grep -c '^\*deleting' <<<"$CHANGES" || true)"
 TOTAL="$(wc -l <<<"$CHANGES" | tr -d ' ')"
