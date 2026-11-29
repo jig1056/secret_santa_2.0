@@ -82,11 +82,11 @@ require_once __DIR__ . '/../includes/header.php';
         <p class="dash-card-desc">
             <?php
             // Text from config keys MSG_HOME_SANTA_CHOSEN / MSG_HOME_SANTA_PENDING.
-            // In the CHOSEN text, {NAME} becomes the match's first name in bold.
+            // In the CHOSEN text, {SECRET_SANTA_NAME} becomes the match's first name in bold.
             if ($match) {
                 $santaMsg = getConfig('MSG_HOME_SANTA_CHOSEN',
-                    "Shhh… you're {NAME}'s Secret Santa this year!");
-                echo str_replace('{NAME}', '<strong>' . h($match['FIRST_NAME']) . '</strong>',
+                    "Shhh… you're {SECRET_SANTA_NAME}'s Secret Santa this year!");
+                echo str_replace('{SECRET_SANTA_NAME}', '<strong>' . h($match['FIRST_NAME']) . '</strong>',
                     nl2br(h($santaMsg)));
             } else {
                 echo nl2br(h(getConfig('MSG_HOME_SANTA_PENDING',
