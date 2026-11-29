@@ -199,6 +199,8 @@ Test and reload nginx, then confirm the lockdown — this should print `403`:
 curl -s -o /dev/null -w "%{http_code}\n" https://your-dev-domain.com/secret_santa_env.conf
 ```
 
+**Production gets its own server block.** Copy the block above into a second file (e.g. `secretsanta-prd.conf`) and change only `server_name` (your prod domain) and `root` (`.../secret_santa_2.0/prd`). nginx picks the site by matching the requested domain to `server_name` — without a matching block, the prod domain falls through to the server's default site. If a reverse proxy (e.g. Nginx Proxy Manager) sits in front, both domains can point at the same nginx; the proxy handles the TLS certificates.
+
 If the same web server also has a default/catch-all site whose root contains this app's folder, block the app's path there too (e.g. `location ^~ /secret_santa_2.0/ { return 404; }`), or requests for other host names can reach the files without the lockdown.
 
 If you use Apache instead, deny the same paths (`secret_santa_env.conf`, `vendor/`, `includes/`, dot-files) with `<FilesMatch>` / `<DirectoryMatch>` rules.
