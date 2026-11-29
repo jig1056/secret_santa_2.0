@@ -359,7 +359,9 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="empty-state">
         <div class="empty-icon">🎁</div>
         <p><?= h($wishlistUser['FIRST_NAME']) ?> hasn't added anything yet.</p>
+        <?php if ($canEditWishlist): ?>
         <p class="mt-1">You can add something for <?= pronoun($wishlistUser['SEX'] ?? null, 'object') ?> using the button above!</p>
+        <?php endif; ?>
     </div>
     <?php else: ?>
 
