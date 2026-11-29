@@ -80,11 +80,19 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="dash-card-label">✦ Your Secret Match</div>
         <div class="dash-card-title">🤫 Your Secret Santa Match</div>
         <p class="dash-card-desc">
-            <?php if ($match): ?>
-                Shhh… you're <strong><?= h($match['FIRST_NAME']) ?></strong>'s Secret Santa this year!
-            <?php else: ?>
-                Matches haven't been generated yet. Check back soon!
-            <?php endif; ?>
+            <?php
+            // Text from config keys MSG_HOME_SANTA_CHOSEN / MSG_HOME_SANTA_PENDING.
+            // In the CHOSEN text, {NAME} becomes the match's first name in bold.
+            if ($match) {
+                $santaMsg = getConfig('MSG_HOME_SANTA_CHOSEN',
+                    "Shhh… you're {NAME}'s Secret Santa this year!");
+                echo str_replace('{NAME}', '<strong>' . h($match['FIRST_NAME']) . '</strong>',
+                    nl2br(h($santaMsg)));
+            } else {
+                echo nl2br(h(getConfig('MSG_HOME_SANTA_PENDING',
+                    "Matches haven't been generated yet. Check back soon!")));
+            }
+            ?>
         </p>
         <?php if ($match): ?>
         <div style="margin-top:auto;padding-top:1rem;">
