@@ -265,6 +265,7 @@ Shows the pending changes, asks whether to commit (and prompts for a message), s
 ```bash
 scripts/promote_to_prd.sh            # shows a preview, then asks before copying
 scripts/promote_to_prd.sh --dry-run  # preview only
+scripts/promote_to_prd.sh --verbose  # preview also lists every vendor/ file
 ```
 
 The script rsyncs the server's `dev/` folder to `prd/` (with `--delete`, so prd mirrors dev exactly). It never copies or deletes `secret_santa_env.conf`, so each environment keeps its own settings. If a release includes a database migration, run it on the prod database **before** promoting.

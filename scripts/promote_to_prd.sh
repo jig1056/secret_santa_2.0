@@ -5,6 +5,7 @@
 # Run from the project root (reads .rsync-config.json for user/host):
 #   scripts/promote_to_prd.sh          # preview, then ask before copying
 #   scripts/promote_to_prd.sh --dry-run  # preview only
+#   scripts/promote_to_prd.sh --verbose  # also list every vendor/ file
 #
 # What it does:
 #   rsync dev/ -> prd/ on the server (server-to-server, nothing is
@@ -44,7 +45,14 @@ fi
 REMOTE="$USER_NAME@$HOST"
 
 DRY_ONLY=false
-[[ "${1:-}" == "--dry-run" || "${1:-}" == "-n" ]] && DRY_ONLY=true
+VERBOSE=false
+for arg in "$@"; do
+    case "$arg" in
+        --dry-run|-n) DRY_ONLY=true ;;
+        --verbose|-v) VERBOSE=true ;;
+        *) echo "Unknown option: $arg" >&2; exit 1 ;;
+    esac
+done
 
 # Files that must never reach prd (or be deleted from it).
 # Single-quoted so the globs reach the remote rsync unexpanded.
@@ -76,7 +84,13 @@ if [[ -z "$CHANGES" ]]; then
     echo "prd is already identical to dev. Nothing to do."
     exit 0
 fi
-echo "$CHANGES"
+VENDOR_COUNT="$(grep -c ' vendor/' <<<"$CHANGES" || true)"
+if $VERBOSE; then
+    echo "$CHANGES"
+else
+    grep -v ' vendor/' <<<"$CHANGES" || true
+    [[ "$VENDOR_COUNT" -gt 0 ]] && echo "... plus $VENDOR_COUNT change(s) under vendor/ (libraries) — use --verbose to list them"
+fi
 echo
 DELETES="$(grep -c '^\*deleting' <<<"$CHANGES" || true)"
 TOTAL="$(wc -l <<<"$CHANGES" | tr -d ' ')"
