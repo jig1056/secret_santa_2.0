@@ -16,7 +16,56 @@ require_once __DIR__ . '/../includes/header.php';
 
     <div class="cl-version">
         <div class="cl-version-header">
-            <span class="cl-badge">v2.8</span>
+            <span class="cl-badge">v2.9</span>
+            <span class="cl-version-title">Welcome Links &amp; Production Launch</span>
+            <span class="cl-version-date">November 2026</span>
+        </div>
+        <ul class="cl-items">
+            <li>
+                <strong>Welcome Links in Message Center</strong> — Messages that include <code>{PASSWORD_RESET_LINK}</code> now send every recipient their own one-time link. Choose the link type ("Welcome — set your password" or "Password reset") and how long it stays valid (2 hours to 14 days; 7 days by default). The preview shows where the link will appear.
+            </li>
+            <li>
+                <strong>New Placeholder: {LINK_EXPIRY}</strong> — Shows how long the link is valid, e.g. "7 days".
+            </li>
+            <li>
+                <strong>Set Password &amp; Sign In</strong> — Welcome links open a personal "Welcome, Name!" page. After choosing a password you're signed straight in to the home page.
+            </li>
+            <li>
+                <strong>Safer Password Links</strong> — Each link works only once, a new link replaces any older unused one, and links are stored in a scrambled form so they can't be read from the database.
+            </li>
+            <li>
+                <strong>Emails Stay Light in Dark Mode</strong> — Apple Mail no longer darkens the email colors, and dates like "November 28" are no longer turned into calendar links.
+            </li>
+            <li>
+                <strong>Home Page Greeting</strong> — New "Merry Christmas and Happy Holidays" welcome with a refreshed subtitle, and your match now reads "Shhh… you're <em>Name</em>'s Secret Santa this year!"
+            </li>
+            <li>
+                <strong>Kids' Christmas Lists</strong> — Corrected the name everywhere (menu, home page, list page). Each kid's list now has a "← Kids' Christmas Lists" link back to the overview.
+            </li>
+            <li>
+                <strong>Editable Wish List Access</strong> — When assigning a gifter to a kid's list, an Editable checkbox controls whether that gifter can add and edit gifts on the list. Without it, the gifter sees the list but can't change the items.
+            </li>
+            <li>
+                <strong>Admin Menu</strong> — Admin pages are grouped under an Admin dropdown, separated from the regular menu by a gold divider. Backup is now in the menu too.
+            </li>
+            <li>
+                <strong>Matching Theme Everywhere</strong> — The login, password, profile, backup, changelog, and all admin pages now use the site's red, gold, and cream colors and fonts.
+            </li>
+            <li>
+                <strong>Clearer Sign-In Links</strong> — On the forgot and reset password pages, "Request a new reset link" and "Back to Sign In" are now clearly separate links.
+            </li>
+            <li>
+                <strong>Longer Warning Messages</strong> — Warning alerts now stay on screen for 15 seconds before fading.
+            </li>
+            <li>
+                <strong>Production Launch</strong> — The site now runs at <strong>secretsanta.nelsonone.com</strong>, with its own database and settings separate from the test site, and private server files locked down.
+            </li>
+        </ul>
+    </div>
+
+    <div class="cl-version cl-version-older">
+        <div class="cl-version-header">
+            <span class="cl-badge cl-badge-old">v2.8</span>
             <span class="cl-version-title">UI Refinements &amp; Email Polish</span>
             <span class="cl-version-date">June 2026</span>
         </div>
