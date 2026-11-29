@@ -56,7 +56,14 @@ require_once __DIR__ . '/../includes/header.php';
             <?php if ($giftCount > 0): ?>
                 You have <strong><?= $giftCount ?></strong> gift<?= $giftCount !== 1 ? 's' : '' ?> on your list.
             <?php else: ?>
-                You haven't added any gifts yet. Let <?= hasRole('wishlist_only') ? 'your family' : 'your Secret Santa' ?> know what you want!
+                <?php
+                // Text from config key MSG_HOME_EMPTY_WISHLIST.
+                // {WHO} becomes "your family" (wish-list-only users) or "your Secret Santa".
+                $emptyMsg = getConfig('MSG_HOME_EMPTY_WISHLIST',
+                    "You haven't added any gifts yet. Let {WHO} know what you want!");
+                $who = hasRole('wishlist_only') ? 'your family' : 'your Secret Santa';
+                echo nl2br(h(str_replace('{WHO}', $who, $emptyMsg)));
+                ?>
             <?php endif; ?>
         </p>
         <div style="margin-top:auto;padding-top:1rem;">
