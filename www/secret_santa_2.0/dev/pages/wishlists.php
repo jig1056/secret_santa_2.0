@@ -68,6 +68,14 @@ if ($selectedUserId) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $action = $_POST['action'] ?? '';
 
+        // Adding, changing or removing gifts needs edit access (CAN_EDIT = 'Y').
+        // The buttons are hidden without it; this stops a hand-made POST too.
+        if (in_array($action, ['add_gift', 'update_gift', 'delete_gift'], true) && !$canEditWishlist) {
+            $msg     = "You don't have permission to change " . h($wishlistUser['FIRST_NAME']) . "'s list.";
+            $msgType = 'error';
+            $action  = '';
+        }
+
         if ($action === 'mark_purchased') {
             $giftId = (int)($_POST['gift_id'] ?? 0);
             $stmt = $pdo->prepare("
@@ -227,14 +235,14 @@ if ($selectedUserId) {
     $gifts = $stmt->fetchAll();
 
     // Load edit target from GET
-    if (!$editingGift && isset($_GET['edit']) && $msgType !== 'success') {
+    if ($canEditWishlist && !$editingGift && isset($_GET['edit']) && $msgType !== 'success') {
         $stmt = $pdo->prepare("SELECT * FROM SS_GIFTS WHERE GIFT_ID = ? AND USER_ID = ? AND YEAR = ?");
         $stmt->execute([(int)$_GET['edit'], $selectedUserId, $xmasYear]);
         $editingGift = $stmt->fetch() ?: null;
     }
 }
 
-if (isset($_GET['add'])) {
+if (isset($_GET['add']) && !empty($canEditWishlist)) {
     $addMode = true;
 }
 

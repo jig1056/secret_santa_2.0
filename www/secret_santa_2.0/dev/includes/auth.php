@@ -222,10 +222,22 @@ function clearRememberMeCookie(): void {
         if (count($parts) === 2) {
             require_once __DIR__ . '/db.php';
             $pdo = getDB();
-            $pdo->prepare("DELETE FROM SS_REMEMBER_TOKENS WHERE USER_ID = ?")->execute([$parts[0]]);
+            // Only revoke if the cookie's token is real, so a made-up
+            // cookie can't wipe someone else's remember-me tokens.
+            $stmt = $pdo->prepare("SELECT COUNT(*) FROM SS_REMEMBER_TOKENS WHERE USER_ID = ? AND TOKEN_HASH = ?");
+            $stmt->execute([$parts[0], hash('sha256', $parts[1])]);
+            if ($stmt->fetchColumn()) {
+                $pdo->prepare("DELETE FROM SS_REMEMBER_TOKENS WHERE USER_ID = ?")->execute([$parts[0]]);
+            }
         }
     }
-    setcookie('ss_remember', '', time() - 3600, '/');
+    setcookie('ss_remember', '', [
+        'expires'  => time() - 3600,
+        'path'     => '/',
+        'secure'   => true,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 }
 
 // ------------------------------------------------------------

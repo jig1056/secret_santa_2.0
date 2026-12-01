@@ -41,8 +41,24 @@ $appEnv = strtolower($envSettings['APP_ENV']);
 // ------------------------------------------------------------
 require_once '/config/manconfig/infisical.php';
 
-// Ensure session is started so infisical can use it as cache
+// Ensure session is started so infisical can use it as cache.
+// Cookie settings must be applied BEFORE session_start():
+//   - name 'ss_session' (same as SESSION_NAME below)
+//   - Secure: only sent over HTTPS
+//   - HttpOnly: page scripts can't read it
+//   - SameSite=Lax: not sent with forms posted from other sites
+//   - strict mode: ignore session IDs the server didn't create
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    session_name('ss_session');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'secure'   => true,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
     session_start();
 }
 

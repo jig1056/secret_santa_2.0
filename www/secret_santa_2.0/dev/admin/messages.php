@@ -496,7 +496,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">Save Changes</button>
             <button type="button" class="btn btn-danger"
-                    onclick="if(confirm('Delete this message template?')) document.getElementById('delMsg<?= $editing['MESSAGE_ID'] ?>').submit()">
+                    onclick="if(confirm('Delete this message template?')) document.getElementById('delMsg<?= h($editing['MESSAGE_ID']) ?>').submit()">
                 Delete
             </button>
             <button type="button" class="btn btn-secondary" id="showSendBtn" onclick="toggleSendPanel()"
@@ -506,9 +506,9 @@ document.addEventListener('DOMContentLoaded', function () {
             <a href="<?= APP_URL ?>/admin/messages.php" class="btn btn-secondary">↩ Return to List</a>
         </div>
     </form>
-    <form id="delMsg<?= $editing['MESSAGE_ID'] ?>" method="POST" action="" style="display:none;">
+    <form id="delMsg<?= h($editing['MESSAGE_ID']) ?>" method="POST" action="" style="display:none;">
         <input type="hidden" name="action"     value="delete">
-        <input type="hidden" name="message_id" value="<?= $editing['MESSAGE_ID'] ?>">
+        <input type="hidden" name="message_id" value="<?= h($editing['MESSAGE_ID']) ?>">
     </form>
 </div>
 <script>
@@ -560,7 +560,7 @@ if (!isset($linkExpiryOptions[$linkExpiryDefault])) {
 
     <form method="POST" action="">
         <input type="hidden" name="action"     value="send">
-        <input type="hidden" name="message_id" value="<?= $editing['MESSAGE_ID'] ?>">
+        <input type="hidden" name="message_id" value="<?= h($editing['MESSAGE_ID']) ?>">
 
         <!-- Send To -->
         <div class="form-group" style="max-width:260px;">
