@@ -59,10 +59,11 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php
                 // Text from config key MSG_HOME_EMPTY_WISHLIST.
                 // {WHO} becomes "your family" (wish-list-only users) or "your Secret Santa".
+                // Standard placeholders ({DATE_GIFT_DEADLINE} etc.) are filled too.
                 $emptyMsg = getConfig('MSG_HOME_EMPTY_WISHLIST',
                     "You haven't added any gifts yet. Let {WHO} know what you want!");
                 $who = hasRole('wishlist_only') ? 'your family' : 'your Secret Santa';
-                echo nl2br(h(str_replace('{WHO}', $who, $emptyMsg)));
+                echo nl2br(h(fillPlaceholders($emptyMsg, ['{WHO}' => $who])));
                 ?>
             <?php endif; ?>
         </p>
@@ -83,14 +84,15 @@ require_once __DIR__ . '/../includes/header.php';
             <?php
             // Text from config keys MSG_HOME_SANTA_CHOSEN / MSG_HOME_SANTA_PENDING.
             // In the CHOSEN text, {SECRET_SANTA_NAME} becomes the match's first name in bold.
+            // Standard placeholders ({DATE_SANTA_MATCH} etc.) are filled in both texts.
             if ($match) {
                 $santaMsg = getConfig('MSG_HOME_SANTA_CHOSEN',
                     "Shhh… you're {SECRET_SANTA_NAME}'s Secret Santa this year!");
                 echo str_replace('{SECRET_SANTA_NAME}', '<strong>' . h($match['FIRST_NAME']) . '</strong>',
-                    nl2br(h($santaMsg)));
+                    nl2br(h(fillPlaceholders($santaMsg))));
             } else {
-                echo nl2br(h(getConfig('MSG_HOME_SANTA_PENDING',
-                    "Matches haven't been generated yet. Check back soon!")));
+                echo nl2br(h(fillPlaceholders(getConfig('MSG_HOME_SANTA_PENDING',
+                    "Matches haven't been generated yet. Check back soon!"))));
             }
             ?>
         </p>

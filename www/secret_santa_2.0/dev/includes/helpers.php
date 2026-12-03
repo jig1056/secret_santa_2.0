@@ -109,3 +109,21 @@ function pronoun(?string $sex, string $case = 'possessive'): string {
 
     return $map[$sex][$case] ?? ['subject' => 'they', 'object' => 'them', 'possessive' => 'their'][$case];
 }
+// ------------------------------------------------------------
+// Fill the standard placeholders in a config/message text for
+// the logged-in user: {FIRST_NAME} {LAST_NAME} {YEAR}
+// {DATE_GIFT_DEADLINE} {DATE_SANTA_MATCH} {WEB_SITE_URL}.
+// Pass $extra for page-specific ones, e.g. ['{WHO}' => 'your family'].
+// Returns plain text: escape it with h() before output.
+// ------------------------------------------------------------
+function fillPlaceholders(string $text, array $extra = []): string {
+    $map = [
+        '{FIRST_NAME}'         => $_SESSION['FIRST_NAME'] ?? '',
+        '{LAST_NAME}'          => $_SESSION['LAST_NAME']  ?? '',
+        '{YEAR}'               => getConfig('XMAS_YEAR', date('Y')),
+        '{DATE_GIFT_DEADLINE}' => getConfig('DATE_GIFT_DEADLINE', 'TBD'),
+        '{DATE_SANTA_MATCH}'   => getConfig('DATE_SANTA_MATCH', 'TBD'),
+        '{WEB_SITE_URL}'       => defined('APP_URL') ? APP_URL : '',
+    ] + $extra;
+    return strtr($text, $map);
+}

@@ -218,7 +218,7 @@ require_once __DIR__ . '/../includes/header.php';
             "You haven't added any gifts yet. Let {WHO} know what you want!");
         $who = hasRole('wishlist_only') ? 'your family' : 'your Secret Santa';
         ?>
-        <p class="mt-1"><?= nl2br(h(str_replace('{WHO}', $who, $emptyMsg))) ?></p>
+        <p class="mt-1"><?= nl2br(h(fillPlaceholders($emptyMsg, ['{WHO}' => $who]))) ?></p>
     </div>
     <?php else: ?>
 
