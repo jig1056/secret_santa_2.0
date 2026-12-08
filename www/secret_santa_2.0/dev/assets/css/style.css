@@ -530,7 +530,7 @@ h1.page-title {
 }
 
 .gift-item-icon { font-size: 1.5rem; flex-shrink: 0; line-height: 1.4; }
-.gift-item-body { flex: 1; min-width: 0; }
+.gift-item-body { flex: 1; min-width: 0; overflow-wrap: anywhere; } /* wrap long words / URLs */
 .gift-item-name {
     font-family: 'Playfair Display', serif;
     font-size: 15px;
@@ -572,14 +572,16 @@ h1.page-title {
 
 /* ============================================================
    Gift grid
+   minmax(0, 1fr) lets columns shrink to the screen; plain 1fr
+   grows to fit the longest word or URL on any card.
    ============================================================ */
 .gift-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
 }
-@media (max-width: 900px) { .gift-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .gift-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .gift-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ============================================================
    View toggle (List / Grid)
@@ -868,8 +870,8 @@ h1.page-title {
     table, thead, tbody, th, td, tr { display: block; }
     thead { display: none; }
     tr { border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 0.75rem; padding: 0.75rem; }
-    td { border: none; padding: 0.25rem 0; }
-    .gift-grid { grid-template-columns: 1fr; }
+    td { border: none; padding: 0.25rem 0; overflow-wrap: anywhere; }
+    .gift-grid { grid-template-columns: minmax(0, 1fr); }
     .toggle-btn { font-size: 0.75rem; padding: 0.2rem 0.45rem; }
 
     /* Message template list — name + send on one line, badges below */
