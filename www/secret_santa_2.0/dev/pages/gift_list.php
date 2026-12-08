@@ -85,10 +85,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $msgType = 'success';
         }
     }
+
+    // Saved: reload the list so a page refresh can't submit the form again
+    if ($msgType === 'success') {
+        flashRedirect('/pages/gift_list.php', $msg);
+    }
+
+// Show the message saved before the reload
+} elseif (($flash = takeFlash()) !== '') {
+    $msg     = $flash;
+    $msgType = 'success';
 }
 
 // Load edit target from GET
-if (!$editing && isset($_GET['edit']) && $msgType !== 'success') {
+if (!$editing && isset($_GET['edit'])) {
     $stmt = $pdo->prepare("SELECT * FROM SS_GIFTS WHERE GIFT_ID = ? AND USER_ID = ? AND YEAR = ?");
     $stmt->execute([(int)$_GET['edit'], $userId, $xmasYear]);
     $editing = $stmt->fetch() ?: null;
@@ -98,6 +108,10 @@ if (!$editing && isset($_GET['edit']) && $msgType !== 'success') {
 $stmt = $pdo->prepare("SELECT * FROM SS_GIFTS WHERE USER_ID = ? AND YEAR = ? ORDER BY CREATED_AT ASC");
 $stmt->execute([$userId, $xmasYear]);
 $gifts = $stmt->fetchAll();
+
+// Refill the Add Gift form only when an add failed, so the user doesn't
+// lose what they typed. After a successful save the form starts blank.
+$addForm = (($_POST['action'] ?? '') === 'add' && $msgType === 'error') ? $_POST : [];
 
 $viewPref = getUserPref($userId, 'wl_view', $xmasYear);
 
@@ -128,18 +142,18 @@ require_once __DIR__ . '/../includes/header.php';
             <label for="name">Gift Name <span class="required">*</span></label>
             <input type="text" id="name" name="name" required maxlength="200"
                    placeholder="e.g. Philadelphia Eagles Merch"
-                   value="<?= h($_POST['name'] ?? '') ?>">
+                   value="<?= h($addForm['name'] ?? '') ?>">
         </div>
         <div class="form-group">
             <label for="description">Description <span class="optional">(optional)</span></label>
             <textarea id="description" name="description" maxlength="1000"
-                      placeholder="Size, color, any other details..."><?= h($_POST['description'] ?? '') ?></textarea>
+                      placeholder="Size, color, any other details..."><?= h($addForm['description'] ?? '') ?></textarea>
         </div>
         <div class="form-group">
             <label for="url">Link / URL <span class="optional">(optional)</span></label>
             <input type="text" id="url" name="url" maxlength="500"
                    placeholder="e.g. nike.com or https://www.amazon.com/..."
-                   value="<?= h($_POST['url'] ?? '') ?>">
+                   value="<?= h($addForm['url'] ?? '') ?>">
         </div>
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">Add Gift</button>

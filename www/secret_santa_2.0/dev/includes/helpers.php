@@ -127,3 +127,20 @@ function fillPlaceholders(string $text, array $extra = []): string {
     ] + $extra;
     return strtr($text, $map);
 }
+
+// ------------------------------------------------------------
+// One-time message shown on the next page load.
+// flashRedirect() saves a success message and reloads the page
+// after a form save, so refreshing can't submit the form again.
+// takeFlash() returns the saved message ('' if none) and clears it.
+// Messages are printed the same way as the page's own $msg.
+// ------------------------------------------------------------
+function flashRedirect(string $path, string $msg): void {
+    $_SESSION['FLASH_MSG'] = $msg;
+    redirect($path);
+}
+function takeFlash(): string {
+    $msg = $_SESSION['FLASH_MSG'] ?? '';
+    unset($_SESSION['FLASH_MSG']);
+    return $msg;
+}

@@ -143,10 +143,6 @@ if ($selectedUserId) {
                     ->execute([$name, $desc ?: null, $url ?: null, $giftId, $selectedUserId, $xmasYear]);
                 $msg     = 'Gift updated!';
                 $msgType = 'success';
-                // Keep edit form open after save
-                $stmt = $pdo->prepare("SELECT * FROM SS_GIFTS WHERE GIFT_ID = ? AND USER_ID = ? AND YEAR = ?");
-                $stmt->execute([$giftId, $selectedUserId, $xmasYear]);
-                $editingGift = $stmt->fetch() ?: null;
             }
 
         } elseif ($action === 'delete_gift') {
@@ -221,6 +217,21 @@ if ($selectedUserId) {
             $msg     = $result === true ? 'List emailed to ' . h($currentUserEmail) . '!' : 'Email failed: ' . h($result);
             $msgType = $result === true ? 'success' : 'error';
         }
+
+        // Saved: reload the page so a refresh can't submit the form again.
+        // After an edit, the edit form stays open.
+        if ($msgType === 'success') {
+            $back = '/pages/wishlists.php?user=' . urlencode($selectedUserId);
+            if ($action === 'update_gift') {
+                $back .= '&edit=' . $giftId;
+            }
+            flashRedirect($back, $msg);
+        }
+
+    // Show the message saved before the reload
+    } elseif (($flash = takeFlash()) !== '') {
+        $msg     = $flash;
+        $msgType = 'success';
     }
 
     // Reload gifts after POST
@@ -235,7 +246,7 @@ if ($selectedUserId) {
     $gifts = $stmt->fetchAll();
 
     // Load edit target from GET
-    if ($canEditWishlist && !$editingGift && isset($_GET['edit']) && $msgType !== 'success') {
+    if ($canEditWishlist && !$editingGift && isset($_GET['edit'])) {
         $stmt = $pdo->prepare("SELECT * FROM SS_GIFTS WHERE GIFT_ID = ? AND USER_ID = ? AND YEAR = ?");
         $stmt->execute([(int)$_GET['edit'], $selectedUserId, $xmasYear]);
         $editingGift = $stmt->fetch() ?: null;
@@ -247,6 +258,10 @@ if (isset($_GET['add']) && !empty($canEditWishlist)) {
 }
 
 $viewPref = getUserPref($gifterUserId, 'cl_view', $xmasYear);
+
+// Refill the Add Gift form only when an add failed, so the user doesn't
+// lose what they typed. After a successful save the form starts blank.
+$addForm = (($_POST['action'] ?? '') === 'add_gift' && $msgType === 'error') ? $_POST : [];
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
@@ -286,18 +301,18 @@ require_once __DIR__ . '/../includes/header.php';
             <label for="add_name">Gift Name <span class="required">*</span></label>
             <input type="text" id="add_name" name="name" required maxlength="200"
                    placeholder="e.g. LEGO Star Wars Set"
-                   value="<?= h($_POST['name'] ?? '') ?>">
+                   value="<?= h($addForm['name'] ?? '') ?>">
         </div>
         <div class="form-group">
             <label for="add_description">Description <span class="optional">(optional)</span></label>
             <textarea id="add_description" name="description" maxlength="1000"
-                      placeholder="Size, color, any other details..."><?= h($_POST['description'] ?? '') ?></textarea>
+                      placeholder="Size, color, any other details..."><?= h($addForm['description'] ?? '') ?></textarea>
         </div>
         <div class="form-group">
             <label for="add_url">Link / URL <span class="optional">(optional)</span></label>
             <input type="text" id="add_url" name="url" maxlength="500"
                    placeholder="e.g. nike.com or https://www.amazon.com/..."
-                   value="<?= h($_POST['url'] ?? '') ?>">
+                   value="<?= h($addForm['url'] ?? '') ?>">
         </div>
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">Add Gift</button>
